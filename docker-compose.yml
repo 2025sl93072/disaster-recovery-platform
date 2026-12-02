@@ -1,0 +1,146 @@
+version: '3.8'
+services:
+
+  zipkin-service:
+    image: openzipkin/zipkin
+    ports:
+      - "9411:9411"
+
+  rabbitmq-service:
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+
+  postgres-db:
+    image: postgres:14-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+
+  eureka-service-discovery:
+    build: ./eureka-service-discovery
+    ports:
+      - "8761:8761"
+    depends_on:
+      - zipkin-service
+    environment:
+      SPRING_ZIPKIN_BASE_URL: http://zipkin-service:9411/
+
+  health-monitor-service:
+    build: ./health-monitor-service
+    ports:
+      - "8095:8095"
+    depends_on:
+      - eureka-service-discovery
+      - zipkin-service
+    environment:
+      EUREKA_SERVICE_URL: http://eureka-service-discovery:8761/eureka
+      SPRING_ZIPKIN_BASE_URL: http://zipkin-service:9411/
+
+  service-registry-service:
+    build: ./service-registry-service
+    ports:
+      - "8094:8094"
+    depends_on:
+      - eureka-service-discovery
+      - zipkin-service
+    environment:
+      EUREKA_SERVICE_URL: http://eureka-service-discovery:8761/eureka
+      SPRING_ZIPKIN_BASE_URL: http://zipkin-service:9411/
+
+  incident-trigger-service:
+    build: ./incident-trigger-service
+    ports:
+      - "8091:8091"
+    depends_on:
+      - eureka-service-discovery
+      - rabbitmq-service
+      - postgres-db
+      - zipkin-service
+    environment:
+      EUREKA_SERVICE_URL: http://eureka-service-discovery:8761/eureka
+      SPRING_RABBITMQ_HOST: rabbitmq-service
+      SPRING_ZIPKIN_BASE_URL: http://zipkin-service:9411/
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/incidentdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+
+  failover-manager-service:
+    build: ./failover-manager-service
+    ports:
+      - "8093:8093"
+    depends_on:
+      - eureka-service-discovery
+      - rabbitmq-service
+      - service-registry-service
+      - zipkin-service
+    environment:
+      EUREKA_SERVICE_URL: http://eureka-service-discovery:8761/eureka
+      SPRING_RABBITMQ_HOST: rabbitmq-service
+      SPRING_ZIPKIN_BASE_URL: http://zipkin-service:9411/
+      SERVICE_REGISTRY_URL: http://service-registry-service:8094
+
+  incident-notification-service:
+    build: ./incident-notification-service
+    ports:
+      - "8096:8096"
+    depends_on:
+      - eureka-service-discovery
+      - rabbitmq-service
+      - health-monitor-service
+      - service-registry-service
+      - zipkin-service
+    environment:
+      EUREKA_SERVICE_URL: http://eureka-service-discovery:8761/eureka
+      SPRING_RABBITMQ_HOST: rabbitmq-service
+      SPRING_ZIPKIN_BASE_URL: http://zipkin-service:9411/
+      HEALTH_MONITOR_URL: http://health-monitor-service:8095
+      SERVICE_REGISTRY_URL: http://service-registry-service:8094
+
+  recovery-action-service:
+    build: ./recovery-action-service
+    ports:
+      - "8092:8092"
+    depends_on:
+      - eureka-service-discovery
+      - rabbitmq-service
+      - postgres-db
+      - zipkin-service
+    environment:
+      EUREKA_SERVICE_URL: http://eureka-service-discovery:8761/eureka
+      SPRING_RABBITMQ_HOST: rabbitmq-service
+      SPRING_ZIPKIN_BASE_URL: http://zipkin-service:9411/
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/recoverydb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+
+  gateway-service:
+    build: ./gateway-service
+    ports:
+      - "9000:9000"
+    depends_on:
+      - eureka-service-discovery
+      - zipkin-service
+    environment:
+      EUREKA_SERVICE_URL: http://eureka-service-discovery:8761/eureka
+      SPRING_ZIPKIN_BASE_URL: http://zipkin-service:9411/
+
+  admin-service:
+    build: ./admin-service
+    ports:
+      - "9999:9999"
+    depends_on:
+      - eureka-service-discovery
+      - zipkin-service
+    environment:
+      EUREKA_SERVICE_URL: http://eureka-service-discovery:8761/eureka
+      SPRING_ZIPKIN_BASE_URL: http://zipkin-service:9411/
+
+volumes:
+  postgres-data:

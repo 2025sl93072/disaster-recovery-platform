@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>RESILIX — Disaster Recovery Platform</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+
+    :root{
+      --bg-primary:#063536;
+      --bg-sidebar:#073536;
+      --bg-header:#083738;
+      --bg-card:#104747;
+      --bg-card-inner:#0B3C3D;
+      --bg-card-hover:#155455;
+      --border-primary:#258A83;
+      --border-secondary:#1C6B68;
+      --border-subtle:#245C5A;
+      --border-sidebar:#164D4C;
+      --brand-teal:#36BFA9;
+      --brand-mint:#7DEBD2;
+      --brand-bright:#5EDCC1;
+      --brand-light:#A4F5E3;
+      --brand-muted:#60BEB2;
+      --status-healthy:#78F0C7;
+      --status-healthy-dark:#36C99A;
+      --status-degraded:#FFD28C;
+      --status-degraded-dark:#F6B56D;
+      --status-down:#FF9DAE;
+      --status-down-dark:#F0788E;
+      --status-info:#7DC8F7;
+      --text-primary:#F0FFFC;
+      --text-secondary:#B8D8D3;
+      --text-muted:#82AAA5;
+      --text-disabled:#648C87;
+    }
+
+    body{
+      font-family:'Inter',system-ui,sans-serif;
+      background:var(--bg-primary);
+      color:var(--text-primary);
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    /* ═══════════════════════════════════════════
+       SIDEBAR
+    ═══════════════════════════════════════════ */
+    nav{
+      width:260px;
+      flex-shrink:0;
+      height:100vh;
+      background:linear-gradient(180deg,#062B2D 0%,#083D3E 100%);
+      border-right:1px solid var(--border-sidebar);
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* Branding */
+    .nav-brand{
+      padding:22px 20px 18px;
+      display:flex;align-items:center;gap:12px;
+      flex-shrink:0;
+    }
+    .brand-logo-svg{flex-shrink:0;position:relative;}
+    .brand-text{}
+    .brand-name{
+      font-size:20px;font-weight:800;letter-spacing:3px;
+      color:var(--text-primary);line-height:1.1;text-transform:uppercase;
+    }
+    .brand-sub{font-size:9.5px;color:var(--text-muted);letter-spacing:.6px;margin-top:3px;text-transform:uppercase;}
+
+    /* Nav sections */
+    .nav-body{flex:1;padding:4px 0 0;overflow-y:auto;}
+    .nav-section-label{
+      font-size:10px;font-weight:800;letter-spacing:2.8px;text-transform:uppercase;
+      color:#7DEBD2;padding:14px 20px 5px;opacity:.7;
+    }
+    nav a{
+      display:flex;align-items:center;gap:12px;
+      padding:10px 14px;margin:2px 10px;
+      font-size:13.5px;font-weight:500;color:var(--text-secondary);
+      text-decoration:none;cursor:pointer;border-radius:11px;
+      transition:all .15s;position:relative;user-select:none;
+    }
+    nav a:hover{background:rgba(94,220,193,.08);color:var(--text-primary);}
+    nav a.active{
+      background:linear-gradient(90deg,#1D756B 0%,#279687 100%);
+      color:#fff;font-weight:700;
+      border:1px solid rgba(125,235,210,.3);
+      border-radius:11px;
+    }
+    nav a.active::before{
+      content:'';position:absolute;left:-1px;top:6px;bottom:6px;
+      width:3px;background:#7DEBD2;border-radius:0 2px 2px 0;
+    }
+    .nav-icon{
+      width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      color:var(--brand-muted);
+    }
+    nav a:hover .nav-icon{color:#7DEBD2;}
+    nav a.active .nav-icon{color:#7DEBD2;}
+    .nav-badge{
+      margin-left:auto;
+      background:#E05573;color:#fff;
+      font-size:10px;font-weight:700;border-radius:50%;
+      width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;
+    }
+
+    /* Sidebar illustration */
+    .nav-illus{
+      flex-shrink:0;
+      display:flex;justify-content:center;align-items:flex-end;
+      padding:0;margin-top:auto;
+    }
+
+    /* ═══════════════════════════════════════════
+       MAIN WRAPPER (right side)
+    ═══════════════════════════════════════════ */
+    .main-wrapper{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      height:100vh;
+      overflow:hidden;
+      background:linear-gradient(135deg,#063536 0%,#073638 55%,#052D2E 100%);
+    }
+
+    /* ═══════════════════════════════════════════
+       HEADER (inside main-wrapper)
+    ═══════════════════════════════════════════ */
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      height:62px;padding:0 20px;flex-shrink:0;
+      background:linear-gradient(90deg,#083536 0%,#0A4444 100%);
+      border-bottom:1px solid #1C6B68;
+    }
+    .hdr-left{display:flex;align-items:center;gap:14px;}
+    .hdr-right{display:flex;align-items:center;gap:10px;}
+
+    .hdr-icon-box{
+      width:40px;height:40px;border-radius:11px;
+      background:#155E5B;border:1px solid var(--border-secondary);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .hdr-title{font-size:20px;font-weight:700;color:var(--text-primary);line-height:1.1;}
+    .hdr-sub{font-size:11.5px;color:var(--text-muted);margin-top:1px;}
+
+    .live-pill{
+      display:flex;align-items:center;gap:7px;
+      background:rgba(54,201,154,.1);border:1px solid var(--status-healthy-dark);
+      border-radius:20px;padding:4px 12px;
+      font-size:11.5px;font-weight:600;color:var(--status-healthy);letter-spacing:.3px;
+    }
+    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--status-healthy);flex-shrink:0;animation:blink 2s infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+    .hdr-sep{width:1px;height:26px;background:var(--border-subtle);}
+    .hdr-status{font-size:12.5px;color:var(--text-secondary);white-space:nowrap;}
+    .hdr-clock{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--text-secondary);white-space:nowrap;}
+
+    .theme-btn{
+      display:flex;align-items:center;gap:5px;
+      background:transparent;border:1px solid var(--border-secondary);
+      border-radius:20px;padding:4px 11px;font-size:12px;font-weight:500;
+      color:var(--text-secondary);cursor:pointer;transition:border-color .15s,background .15s;
+      white-space:nowrap;font-family:inherit;
+    }
+    .theme-btn:hover{background:var(--bg-card-hover);border-color:var(--border-primary);}
+
+    .avatar{
+      width:36px;height:36px;border-radius:50%;flex-shrink:0;
+      background:linear-gradient(135deg,var(--brand-bright),var(--brand-teal));
+      border:1.5px solid var(--border-primary);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:14px;color:var(--bg-primary);cursor:pointer;
+    }
+
+    /* ═══════════════════════════════════════════
+       MAIN CONTENT AREA
+    ═══════════════════════════════════════════ */
+    main{
+      flex:1;overflow:hidden;
+      padding:12px 16px;
+      display:flex;flex-direction:column;
+    }
+    .page{display:none;flex:1;min-height:0;flex-direction:column;}
+    .page.active{display:flex;}
+    /* non-dashboard pages scroll */
+    #page-services,#page-incidents,#page-recovery,#page-runbooks{overflow-y:auto;}
+
+    /* ═══════════════════════════════════════════
+       KPI CARDS
+    ═══════════════════════════════════════════ */
+    .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px;flex-shrink:0;}
+
+    .kpi{
+      border-radius:13px;padding:14px 16px;
+      position:relative;overflow:hidden;height:106px;
+      display:flex;align-items:center;gap:14px;
+      border:1px solid var(--border-secondary);
+      transition:border-color .18s,transform .18s;cursor:default;
+    }
+    .kpi:hover{border-color:var(--border-primary);transform:translateY(-1px);}
+
+    .kpi-total  {background:linear-gradient(135deg,#104747 0%,#155E5B 100%);}
+    .kpi-healthy{background:linear-gradient(135deg,#104747 0%,#12645A 100%);border-color:#1D7A65;}
+    .kpi-deg    {background:linear-gradient(135deg,#124647 0%,#665747 100%);border-color:#6A5030;}
+    .kpi-down   {background:linear-gradient(135deg,#104747 0%,#63464D 100%);border-color:#6A3545;}
+
+    .kpi-icon-wrap{
+      width:50px;height:50px;border-radius:50%;flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;position:relative;z-index:1;
+    }
+    .kpi-text{position:relative;z-index:1;}
+    .kpi-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-secondary);margin-bottom:2px;}
+    .kpi-num  {font-size:34px;font-weight:800;line-height:1;margin-bottom:2px;}
+    .kpi-sub  {font-size:11px;color:var(--text-secondary);}
+
+    .kpi-wave{
+      position:absolute;bottom:0;right:0;width:100px;height:55px;
+      pointer-events:none;z-index:0;overflow:visible;
+    }
+
+    /* ═══════════════════════════════════════════
+       PANELS
+    ═══════════════════════════════════════════ */
+    .panel{
+      background:linear-gradient(135deg,#104747,#0D4141);
+      border:1px solid var(--border-primary);
+      border-radius:13px;overflow:hidden;
+      display:flex;flex-direction:column;min-height:0;
+    }
+    .panel-hdr{
+      display:flex;align-items:center;gap:8px;
+      padding:10px 14px;border-bottom:1px solid var(--border-subtle);
+      background:rgba(11,60,61,.4);flex-shrink:0;
+    }
+    .panel-hdr-icon{
+      width:24px;height:24px;border-radius:6px;
+      background:rgba(94,220,193,.12);border:1px solid var(--border-secondary);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .panel-title{font-size:14.5px;font-weight:700;flex:1;color:var(--text-primary);}
+    .panel-action{font-size:12px;color:var(--brand-mint);cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:4px;}
+    .panel-body{padding:10px 14px;overflow-y:auto;flex:1;min-height:0;}
+
+    .refresh-btn{
+      display:flex;align-items:center;gap:6px;
+      background:var(--bg-card-inner);border:1px solid var(--border-secondary);
+      border-radius:16px;padding:4px 11px;font-size:12px;font-weight:500;
+      color:var(--text-secondary);cursor:pointer;transition:background .15s,border-color .15s;
+      font-family:inherit;
+    }
+    .refresh-btn:hover{background:var(--bg-card-hover);border-color:var(--border-primary);}
+    .refresh-btn.spinning svg{animation:spin .7s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Grids — dashboard panels */
+    .dash-panels{
+      display:flex;flex-direction:column;flex:1;min-height:0;gap:10px;
+    }
+    .row-top{display:grid;grid-template-columns:58fr 42fr;gap:10px;flex-shrink:0;}
+    .row-bot{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0;}
+    .panel-chart{display:flex;flex-direction:column;}
+
+    /* ═══════════════════════════════════════════
+       SERVICE HEALTH TABLE
+    ═══════════════════════════════════════════ */
+    .svc-row{
+      display:grid;
+      grid-template-columns:36px 1fr minmax(100px,1.2fr) 90px;
+      align-items:center;gap:10px;
+      padding:8px 2px;border-bottom:1px solid var(--border-subtle);
+      transition:background .12s;border-radius:7px;
+    }
+    .svc-row:hover{background:rgba(21,84,85,.35);padding-left:5px;padding-right:5px;}
+    .svc-row:last-child{border-bottom:none;}
+
+    .svc-icon-box{
+      width:34px;height:34px;border-radius:9px;
+      border:1px solid rgba(255,255,255,.08);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .svc-name{font-size:13px;font-weight:700;color:var(--text-primary);}
+    .svc-id  {font-size:10px;color:var(--text-muted);margin-top:1px;font-family:'SF Mono','Fira Mono',monospace;}
+    .svc-endpoint{font-size:10px;color:var(--text-muted);font-family:'SF Mono','Fira Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .svc-metric{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary);}
+    .svc-metric-na{font-size:11px;color:var(--text-disabled);}
+
+    /* ═══════════════════════════════════════════
+       BADGES
+    ═══════════════════════════════════════════ */
+    .badge{
+      display:inline-flex;align-items:center;gap:5px;
+      padding:4px 10px;border-radius:20px;
+      font-size:11px;font-weight:700;white-space:nowrap;
+    }
+    .bd{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+    .b-up      {background:rgba(120,240,199,.15);color:var(--status-healthy);}
+    .b-down    {background:rgba(255,157,174,.15);color:var(--status-down);}
+    .b-degraded{background:rgba(255,210,140,.15);color:var(--status-degraded);}
+    .b-blue    {background:rgba(125,200,247,.15);color:var(--status-info);}
+
+    /* ═══════════════════════════════════════════
+       DONUT / RESILIENCE
+    ═══════════════════════════════════════════ */
+    .res-wrap{display:flex;align-items:center;gap:16px;padding:2px 0;height:100%;}
+    .donut-wrap{position:relative;width:150px;height:150px;flex-shrink:0;}
+    .donut-wrap canvas{width:150px!important;height:150px!important;}
+    .donut-bg{
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      pointer-events:none;
+    }
+    .donut-bg-circle{
+      width:90px;height:90px;border-radius:50%;
+      background:radial-gradient(circle,#0B3C3D 60%,#104747 100%);
+    }
+    .donut-center{
+      position:absolute;inset:0;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      pointer-events:none;
+    }
+    .donut-pct{font-size:24px;font-weight:800;color:var(--text-primary);}
+    .donut-lbl{font-size:11px;color:var(--text-muted);margin-top:1px;}
+    .leg-list{flex:1;display:flex;flex-direction:column;justify-content:center;}
+    .leg-item{
+      display:flex;align-items:center;gap:8px;
+      padding:7px 0;border-bottom:1px solid var(--border-subtle);
+      font-size:13px;
+    }
+    .leg-item:last-child{border-bottom:none;}
+    .leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+    .leg-name{flex:1;color:var(--text-secondary);}
+    .leg-val {font-weight:700;color:var(--text-primary);min-width:14px;text-align:right;}
+    .leg-pct {font-size:11px;color:var(--text-muted);margin-left:4px;min-width:38px;}
+
+    /* ═══════════════════════════════════════════
+       INCIDENT CHART HEADER
+    ═══════════════════════════════════════════ */
+    .chart-hdr{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:10px 14px;border-bottom:1px solid var(--border-subtle);
+      background:rgba(11,60,61,.4);flex-shrink:0;
+    }
+    .chart-hdr-left{display:flex;align-items:center;gap:8px;}
+    .chart-title{font-size:14.5px;font-weight:700;color:var(--text-primary);}
+    .chart-sub  {font-size:11px;color:var(--text-muted);margin-left:4px;}
+    .chart-body {padding:8px 14px 10px;flex:1;min-height:0;position:relative;}
+    .chart-body canvas{width:100%!important;height:100%!important;}
+
+    .period-sel{
+      background:var(--bg-card-inner);border:1px solid var(--border-secondary);
+      border-radius:16px;padding:4px 11px;font-size:12px;font-weight:500;
+      color:var(--text-secondary);cursor:pointer;font-family:inherit;outline:none;
+    }
+    .period-sel option{background:var(--bg-card);}
+
+    .no-data-state{
+      display:flex;flex-direction:column;align-items:center;gap:10px;
+      color:var(--text-muted);text-align:center;
+    }
+    .no-data-icon{
+      width:42px;height:42px;border-radius:11px;
+      background:var(--bg-card-inner);border:1px solid var(--border-secondary);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .no-data-title{font-size:13px;font-weight:600;color:var(--text-secondary);}
+    .no-data-sub{font-size:11px;color:var(--text-muted);max-width:200px;line-height:1.5;}
+
+    /* ═══════════════════════════════════════════
+       RECENT ACTIVITY TIMELINE
+    ═══════════════════════════════════════════ */
+    .act-list{display:flex;flex-direction:column;}
+    .act-item{
+      display:grid;
+      grid-template-columns:52px 18px 1fr;
+      column-gap:8px;
+      align-items:start;
+      padding:5px 0;
+      position:relative;
+    }
+    .act-item:not(:last-child) .act-track::after{
+      content:'';
+      position:absolute;
+      left:50%;top:16px;bottom:-5px;
+      width:1px;
+      background:var(--border-subtle);
+      transform:translateX(-50%);
+    }
+    .act-time{
+      font-size:10px;color:var(--text-muted);white-space:nowrap;
+      padding-top:2px;text-align:right;
+      font-family:'SF Mono','Fira Mono',monospace;line-height:1.3;
+    }
+    .act-track{
+      position:relative;
+      display:flex;align-items:flex-start;justify-content:center;
+      padding-top:2px;
+    }
+    .act-marker{
+      width:12px;height:12px;border-radius:50%;flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .act-dot-inner{width:6px;height:6px;border-radius:50%;}
+    .act-title{font-size:12px;font-weight:600;line-height:1.3;padding-top:0;}
+    .act-sub  {font-size:10px;color:var(--text-muted);margin-top:1px;}
+
+    /* ═══════════════════════════════════════════
+       UTILITY
+    ═══════════════════════════════════════════ */
+    .btn{padding:6px 13px;border-radius:7px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:opacity .15s;font-family:inherit;}
+    .btn:hover{opacity:.82;}
+    .btn-ghost  {background:var(--bg-card-inner);color:var(--text-secondary);border:1px solid var(--border-secondary);display:flex;align-items:center;gap:5px;}
+    .btn-primary{background:var(--brand-teal);color:var(--bg-primary);}
+    .btn-success{background:var(--status-healthy-dark);color:var(--bg-primary);}
+    .btn-danger {background:var(--status-down-dark);color:#fff;}
+    .btn-sm{padding:3px 9px;font-size:11px;}
+
+    .form-row{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap;}
+    select,input{
+      background:var(--bg-card-inner);border:1px solid var(--border-secondary);
+      border-radius:7px;color:var(--text-primary);
+      padding:7px 11px;font-size:13px;flex:1;font-family:inherit;
+    }
+    select:focus,input:focus{outline:none;border-color:var(--brand-mint);}
+    select option{background:var(--bg-card);}
+
+    table{width:100%;border-collapse:collapse;}
+    th{text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);padding:8px 12px;border-bottom:1px solid var(--border-subtle);}
+    td{padding:9px 12px;font-size:13px;border-bottom:1px solid var(--border-subtle);}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--bg-card-hover);}
+
+    .toast-container{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:999;}
+    .toast{
+      background:var(--bg-card);border:1px solid var(--border-secondary);border-radius:11px;
+      padding:11px 15px;font-size:13px;display:flex;align-items:center;gap:10px;
+      animation:slideIn .2s ease;min-width:230px;box-shadow:0 4px 24px rgba(0,0,0,.5);
+    }
+    @keyframes slideIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+    .loading{display:flex;align-items:center;justify-content:center;padding:38px;color:var(--text-muted);font-size:13px;gap:10px;}
+    .spinner{width:14px;height:14px;border:2px solid var(--border-subtle);border-top-color:var(--brand-mint);border-radius:50%;animation:spin .6s linear infinite;}
+    .empty{text-align:center;padding:44px 20px;color:var(--text-muted);}
+    .empty-icon{margin-bottom:10px;display:flex;align-items:center;justify-content:center;}
+    .empty-text{font-size:13px;}
+
+    .ph2 {font-size:20px;font-weight:700;margin-bottom:4px;color:var(--text-primary);}
+    .psub{font-size:13px;color:var(--text-muted);margin-bottom:16px;}
+
+    .action-restart {color:var(--status-degraded);}
+    .action-failover{color:var(--status-info);}
+    .action-scale   {color:var(--brand-mint);}
+
+    /* Responsive */
+    @media(max-width:1200px){
+      nav{width:200px;}
+      .kpi-num{font-size:28px;}
+      .svc-row{grid-template-columns:34px 1fr 90px;}
+    }
+    @media(max-width:900px){
+      nav{display:none;}
+      .kpi-row{grid-template-columns:repeat(2,1fr);}
+      .row-top,.row-bot{grid-template-columns:1fr;}
+    }
+
+    /* ═══════════════════════════════════════════
+       LIGHT MODE
+    ═══════════════════════════════════════════ */
+    html.light{
+      --bg-primary:#E8F5F4;
+      --bg-sidebar:#D4EDEB;
+      --bg-header:#C8E6E3;
+      --bg-card:#FFFFFF;
+      --bg-card-inner:#F0FAFA;
+      --bg-card-hover:#E2F4F2;
+      --border-primary:#5BBAB2;
+      --border-secondary:#7CCCC6;
+      --border-subtle:#A8DEDA;
+      --border-sidebar:#9DD4D0;
+      --brand-teal:#1B9E94;
+      --brand-mint:#0E7A72;
+      --brand-bright:#1AB0A6;
+      --brand-light:#0D6B64;
+      --brand-muted:#2A8C85;
+      --status-healthy:#0D7A5A;
+      --status-healthy-dark:#0A6349;
+      --status-degraded:#8B5E00;
+      --status-degraded-dark:#6E4B00;
+      --status-down:#9B1C35;
+      --status-down-dark:#7D1629;
+      --status-info:#1565A0;
+      --text-primary:#0A2322;
+      --text-secondary:#2D5C58;
+      --text-muted:#4A7A76;
+      --text-disabled:#7AADAA;
+    }
+    html.light body{background:var(--bg-primary);}
+    html.light header{background:linear-gradient(90deg,#C0E0DC 0%,#CCEAE6 100%);border-bottom-color:#9ECFCA;}
+    html.light nav{background:linear-gradient(180deg,#C8E8E5 0%,#BAE0DC 100%);}
+    html.light .nav-section-label{color:#0E7A72;}
+    html.light main{background:linear-gradient(135deg,#E5F4F2 0%,#EAF7F5 55%,#DFF0EE 100%);}
+    html.light .main-wrapper{background:linear-gradient(135deg,#E5F4F2 0%,#EAF7F5 55%,#DFF0EE 100%);}
+    html.light .kpi-total  {background:linear-gradient(135deg,#D8F0EE 0%,#C5E8E4 100%);}
+    html.light .kpi-healthy{background:linear-gradient(135deg,#D6EEE9 0%,#C2E8E0 100%);border-color:#7CCFBE;}
+    html.light .kpi-deg    {background:linear-gradient(135deg,#F5EDD8 0%,#F0E0B0 100%);border-color:#D4A84B;}
+    html.light .kpi-down   {background:linear-gradient(135deg,#F5D8DE 0%,#EDB8C4 100%);border-color:#D47080;}
+    html.light .panel{background:var(--bg-card);border-color:#9ECFCA;}
+    html.light .panel-hdr{background:rgba(200,230,228,.5);}
+    html.light .chart-hdr{background:rgba(200,230,228,.5);}
+    html.light .b-up      {background:rgba(13,122,90,.12);color:var(--status-healthy);}
+    html.light .b-down    {background:rgba(155,28,53,.12);color:var(--status-down);}
+    html.light .b-degraded{background:rgba(139,94,0,.12);color:var(--status-degraded);}
+    html.light .b-blue    {background:rgba(21,101,160,.12);color:var(--status-info);}
+    html.light .donut-bg-circle{background:radial-gradient(circle,#EAF7F5 60%,#D8F0EE 100%);}
+    html.light nav a.active{background:linear-gradient(90deg,#1B8F86 0%,#22A89E 100%);color:#fff;}
+    html.light .live-pill{background:rgba(13,122,90,.1);border-color:var(--status-healthy);color:var(--status-healthy);}
+    html.light .live-dot{background:var(--status-healthy);}
+    html.light .hdr-status{color:var(--text-secondary);}
+    html.light .avatar{background:linear-gradient(135deg,#1AB0A6,#1B9E94);color:#fff;}
+    html.light select,html.light input{background:var(--bg-card-inner);border-color:var(--border-secondary);color:var(--text-primary);}
+    html.light th{color:var(--text-muted);}
+    html.light td{color:var(--text-primary);}
+    html.light tr:hover td{background:var(--bg-card-hover);}
+    html.light .toast{background:var(--bg-card);border-color:var(--border-secondary);}
+    html.light .refresh-btn{background:var(--bg-card-inner);border-color:var(--border-secondary);color:var(--text-secondary);}
+    html.light .period-sel{background:var(--bg-card-inner);border-color:var(--border-secondary);color:var(--text-secondary);}
+    html.light .btn-ghost{background:var(--bg-card-inner);border-color:var(--border-secondary);color:var(--text-secondary);}
+    html.light .theme-btn{border-color:var(--border-secondary);color:var(--text-secondary);}
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════════════ -->
+<nav>
+  <!-- Branding -->
+  <div class="nav-brand">
+    <!-- Cloud + lightning bolt inline SVG, no box -->
+    <div class="brand-logo-svg">
+      <svg width="52" height="44" viewBox="0 0 52 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cloudG" x1="4" y1="8" x2="40" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A8F0E0"/>
+            <stop offset="100%" stop-color="#5EDCC1"/>
+          </linearGradient>
+        </defs>
+        <!-- Cloud body -->
+        <path d="M36 19.5C36 15.9 33.1 13 29.5 13C27.4 13 25.5 14 24.3 15.6C23.6 15.2 22.8 15 22 15C19.8 15 18 16.8 18 19V19.1C16.3 19.4 15 20.9 15 22.5C15 24.3 16.5 25.8 18.3 25.8H36C37.8 25.8 39.2 24.3 39.2 22.5C39.2 20.8 37.9 19.4 36.2 19.5Z" fill="url(#cloudG)"/>
+        <!-- Lightning bolt -->
+        <path d="M26 10L22.5 18H27L23.5 26L33 17H28.5L32 10H26Z" fill="#FFD060"/>
+        <!-- Decorative accent lines (mint leaves) -->
+        <line x1="40" y1="13" x2="44" y2="10" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <line x1="42" y1="17" x2="47" y2="16" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+        <line x1="40" y1="21" x2="45" y2="22" stroke="#7DEBD2" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">RESILIX</div>
+      <div class="brand-sub">Disaster Recovery Platform</div>
+    </div>
+  </div>
+
+  <div class="nav-body">
+    <div class="nav-section-label">Monitor</div>
+
+    <a class="active" onclick="navTo('dashboard',this)">
+      <div class="nav-icon">
+        <!-- LayoutDashboard icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </div>
+      Dashboard
+    </a>
+
+    <a onclick="navTo('services',this)">
+      <div class="nav-icon">
+        <!-- Layers3 icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      Services
+    </a>
+
+    <div class="nav-section-label" style="margin-top:8px">Manage</div>
+
+    <a onclick="navTo('incidents',this)" id="nav-inc">
+      <div class="nav-icon">
+        <!-- Bell icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </div>
+      Incidents
+      <span class="nav-badge" id="inc-badge" style="display:none">0</span>
+    </a>
+
+    <a onclick="navTo('recovery',this)">
+      <div class="nav-icon">
+        <!-- RefreshCw icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+          <path d="M8 16H3v5"/>
+        </svg>
+      </div>
+      Recovery
+    </a>
+
+    <a onclick="navTo('runbooks',this)">
+      <div class="nav-icon">
+        <!-- BookOpen icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+        </svg>
+      </div>
+      Runbooks
+    </a>
+  </div>
+
+  <!-- Bottom illustration -->
+  <div class="nav-illus">
+    <svg width="260" height="175" viewBox="0 0 260 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="iCloudG" x1="55" y1="22" x2="160" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#B0F4E8"/>
+          <stop offset="100%" stop-color="#5EDCC1"/>
+        </linearGradient>
+        <linearGradient id="iGround1" x1="0" y1="140" x2="260" y2="175" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#083535"/>
+          <stop offset="100%" stop-color="#0D4848"/>
+        </linearGradient>
+        <linearGradient id="iGround2" x1="0" y1="150" x2="260" y2="175" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#062A2B"/>
+          <stop offset="100%" stop-color="#094242"/>
+        </linearGradient>
+        <linearGradient id="iSrv1" x1="20" y1="96" x2="20" y2="145" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1B6262"/>
+          <stop offset="100%" stop-color="#124A4A"/>
+        </linearGradient>
+        <linearGradient id="iSrv2" x1="90" y1="104" x2="90" y2="145" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1B6262"/>
+          <stop offset="100%" stop-color="#124A4A"/>
+        </linearGradient>
+        <linearGradient id="iShield" x1="162" y1="88" x2="205" y2="145" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2CC8A8"/>
+          <stop offset="100%" stop-color="#1A9A80"/>
+        </linearGradient>
+        <clipPath id="srv1Clip"><rect x="12" y="96" width="80" height="50" rx="8"/></clipPath>
+        <clipPath id="srv2Clip"><rect x="80" y="104" width="58" height="42" rx="7"/></clipPath>
+      </defs>
+
+      <!-- Curved wave ground layers -->
+      <path d="M0 158 Q65 142 130 152 Q195 162 260 148 L260 175 L0 175 Z" fill="url(#iGround1)" opacity=".9"/>
+      <path d="M0 164 Q70 155 130 160 Q200 165 260 156 L260 175 L0 175 Z" fill="url(#iGround2)"/>
+
+      <!-- Large cloud -->
+      <path d="M68 72 C68 59 77 50 89 50 C91 44 98 39 108 39 C122 39 133 50 133 63 C139 61 150 65 150 75 C150 82 144 86 137 86 L80 86 C73 86 68 80 68 72Z" fill="url(#iCloudG)"/>
+      <!-- Cloud highlight shimmer -->
+      <path d="M82 67 C82 60 88 55 95 55 C97 50 102 48 108 48" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".3" fill="none"/>
+
+      <!-- Yellow lightning bolt over cloud -->
+      <path d="M114 42 L107 57 H115 L108 72 L127 54 H119 L126 42 H114Z" fill="#FFD060"/>
+      <!-- Lightning glow dashes -->
+      <line x1="136" y1="41" x2="143" y2="47" stroke="#FFD060" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+      <line x1="139" y1="51" x2="147" y2="51" stroke="#FFD060" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      <line x1="136" y1="59" x2="143" y2="66" stroke="#FFD060" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+
+      <!-- Server rack 1 (tall) -->
+      <rect x="12" y="96" width="80" height="50" rx="8" fill="url(#iSrv1)" stroke="#2A8A80" stroke-width="1.2"/>
+      <rect x="21" y="105" width="62" height="10" rx="3" fill="#0D3A3A"/>
+      <rect x="21" y="119" width="62" height="10" rx="3" fill="#0D3A3A"/>
+      <rect x="21" y="133" width="44" height="8" rx="2.5" fill="#0D3A3A"/>
+      <!-- Status LEDs -->
+      <circle cx="77" cy="110" r="3.5" fill="#78F0C7" opacity=".9"/>
+      <circle cx="77" cy="124" r="3.5" fill="#FFD28C" opacity=".85"/>
+      <circle cx="77" cy="137" r="3" fill="#78F0C7" opacity=".6"/>
+      <!-- Decorative dashes -->
+      <rect x="25" y="107.5" width="22" height="2.5" rx="1.2" fill="#1A5858" opacity=".8"/>
+      <rect x="25" y="121.5" width="16" height="2.5" rx="1.2" fill="#1A5858" opacity=".8"/>
+
+      <!-- Server rack 2 (shorter) -->
+      <rect x="80" y="104" width="58" height="42" rx="7" fill="url(#iSrv2)" stroke="#2A8A80" stroke-width="1.2"/>
+      <rect x="89" y="113" width="40" height="9" rx="2.5" fill="#0D3A3A"/>
+      <rect x="89" y="126" width="29" height="8" rx="2" fill="#0D3A3A"/>
+      <circle cx="123" cy="117.5" r="3" fill="#78F0C7" opacity=".8"/>
+      <rect x="93" y="115.5" width="14" height="2" rx="1" fill="#1A5858" opacity=".8"/>
+
+      <!-- Shield (large, right) -->
+      <path d="M183 88 L215 97 L215 116 C215 131 199 140 183 144 C167 140 151 131 151 116 L151 97 Z" fill="url(#iShield)" stroke="#5EDCC1" stroke-width="1.5"/>
+      <!-- Shield inner -->
+      <path d="M183 95 L208 103 L208 117 C208 128 196 135 183 138 C170 135 158 128 158 117 L158 103 Z" fill="#28B898" opacity=".35"/>
+      <!-- Checkmark -->
+      <path d="M172 116 L180 124 L195 108" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Small yellow status dots on ground -->
+      <circle cx="148" cy="150" r="3.5" fill="#FFD060" opacity=".8"/>
+      <circle cx="160" cy="156" r="2.5" fill="#FFD060" opacity=".6"/>
+      <circle cx="38" cy="152" r="3" fill="#FFD060" opacity=".7"/>
+    </svg>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN WRAPPER (header + content)
+═══════════════════════════════════════════════════════ -->
+<div class="main-wrapper">
+
+  <!-- HEADER — inside main-wrapper, right of sidebar -->
+  <header>
+    <div class="hdr-left">
+      <div class="hdr-icon-box" id="hdr-icon-box">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+      </div>
+      <div>
+        <div class="hdr-title" id="hdr-page-title">Dashboard</div>
+        <div class="hdr-sub" id="hdr-page-sub">Real-time overview of RESILIX platform health</div>
+      </div>
+    </div>
+
+    <div class="hdr-right">
+      <div class="live-pill"><div class="live-dot"></div>Live</div>
+      <div class="hdr-sep"></div>
+      <span class="hdr-status" id="system-status">Loading...</span>
+      <div class="hdr-sep"></div>
+      <div class="hdr-clock">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span id="current-time"></span>
+      </div>
+      <div class="hdr-sep"></div>
+      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        Light
+      </button>
+      <div class="avatar">R</div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- ─── DASHBOARD ───────────────────────────────────── -->
+    <div class="page active" id="page-dashboard">
+
+      <!-- KPI Cards -->
+      <div class="kpi-row">
+
+        <!-- Total Services -->
+        <div class="kpi kpi-total">
+          <div class="kpi-icon-wrap" style="background:rgba(45,212,191,.17)">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="5" rx="2"/><rect x="2" y="13" width="20" height="5" rx="2"/>
+              <circle cx="17.5" cy="8.5" r="1.2" fill="#7DEBD2" stroke="none"/><circle cx="17.5" cy="15.5" r="1.2" fill="#7DEBD2" stroke="none"/>
+            </svg>
+          </div>
+          <div class="kpi-text">
+            <div class="kpi-label">Total Services</div>
+            <div class="kpi-num" style="color:#7DEBD2" id="stat-total">—</div>
+            <div class="kpi-sub">Monitored services</div>
+          </div>
+          <svg class="kpi-wave" viewBox="0 0 120 70" preserveAspectRatio="none">
+            <defs><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5EDCC1" stop-opacity="0.6"/><stop offset="100%" stop-color="#7DEBD2" stop-opacity="0.18"/></linearGradient></defs>
+            <path d="M0 52 C20 42, 35 18, 55 28 C70 35, 85 50, 120 10 L120 70 L0 70 Z" fill="url(#wt)"/>
+            <path d="M0 52 C20 42, 35 18, 55 28 C70 35, 85 50, 120 10" fill="none" stroke="#7DEBD2" stroke-width="1.5" stroke-opacity="0.5"/>
+          </svg>
+        </div>
+
+        <!-- Healthy -->
+        <div class="kpi kpi-healthy">
+          <div class="kpi-icon-wrap" style="background:rgba(54,201,154,.18)">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#78F0C7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <div class="kpi-text">
+            <div class="kpi-label">Healthy</div>
+            <div class="kpi-num" style="color:#78F0C7" id="stat-up">—</div>
+            <div class="kpi-sub">Status UP</div>
+          </div>
+          <svg class="kpi-wave" viewBox="0 0 120 70" preserveAspectRatio="none">
+            <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#78F0C7" stop-opacity="0.65"/><stop offset="100%" stop-color="#36C99A" stop-opacity="0.15"/></linearGradient></defs>
+            <path d="M0 58 C15 48, 30 24, 50 34 C65 42, 90 56, 120 8 L120 70 L0 70 Z" fill="url(#wg)"/>
+            <path d="M0 58 C15 48, 30 24, 50 34 C65 42, 90 56, 120 8" fill="none" stroke="#78F0C7" stroke-width="1.5" stroke-opacity="0.55"/>
+          </svg>
+        </div>
+
+        <!-- Degraded -->
+        <div class="kpi kpi-deg">
+          <div class="kpi-icon-wrap" style="background:rgba(246,181,109,.18)">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFD28C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <div class="kpi-text">
+            <div class="kpi-label">Degraded</div>
+            <div class="kpi-num" style="color:#FFD28C" id="stat-degraded">—</div>
+            <div class="kpi-sub">Status DEGRADED</div>
+          </div>
+          <svg class="kpi-wave" viewBox="0 0 120 70" preserveAspectRatio="none">
+            <defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFD28C" stop-opacity="0.65"/><stop offset="100%" stop-color="#F6B56D" stop-opacity="0.15"/></linearGradient></defs>
+            <path d="M0 44 C18 38, 28 56, 48 46 C68 36, 85 16, 120 20 L120 70 L0 70 Z" fill="url(#wd)"/>
+            <path d="M0 44 C18 38, 28 56, 48 46 C68 36, 85 16, 120 20" fill="none" stroke="#FFD28C" stroke-width="1.5" stroke-opacity="0.55"/>
+          </svg>
+        </div>
+
+        <!-- Down -->
+        <div class="kpi kpi-down">
+          <div class="kpi-icon-wrap" style="background:rgba(240,120,142,.18)">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FF9DAE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div class="kpi-text">
+            <div class="kpi-label">Down</div>
+            <div class="kpi-num" style="color:#FF9DAE" id="stat-down">—</div>
+            <div class="kpi-sub">Status DOWN</div>
+          </div>
+          <svg class="kpi-wave" viewBox="0 0 120 70" preserveAspectRatio="none">
+            <defs><linearGradient id="wr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF9DAE" stop-opacity="0.65"/><stop offset="100%" stop-color="#F0788E" stop-opacity="0.15"/></linearGradient></defs>
+            <path d="M0 60 C22 55, 40 32, 58 40 C75 48, 95 62, 120 14 L120 70 L0 70 Z" fill="url(#wr)"/>
+            <path d="M0 60 C22 55, 40 32, 58 40 C75 48, 95 62, 120 14" fill="none" stroke="#FF9DAE" stroke-width="1.5" stroke-opacity="0.55"/>
+          </svg>
+        </div>
+
+      </div><!-- /kpi-row -->
+
+      <!-- Dashboard panels -->
+      <div class="dash-panels">
+
+        <!-- Row 1: Service Health + Resilience Overview -->
+        <div class="row-top">
+
+          <!-- Service Health -->
+          <div class="panel" style="flex-shrink:0;">
+            <div class="panel-hdr">
+              <div class="panel-hdr-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <span class="panel-title">Service Health</span>
+              <button class="refresh-btn" id="refresh-btn" onclick="refreshDashboard(this)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>
+                </svg>
+                Refresh
+              </button>
+            </div>
+            <div class="panel-body" id="dashboard-services" style="overflow:visible;flex:none;">
+              <div class="loading"><div class="spinner"></div> Loading...</div>
+            </div>
+          </div>
+
+          <!-- Resilience Overview -->
+          <div class="panel" style="flex-shrink:0;">
+            <div class="panel-hdr">
+              <div class="panel-hdr-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <span class="panel-title">Resilience Overview</span>
+            </div>
+            <div class="panel-body">
+              <div class="res-wrap">
+                <div class="donut-wrap">
+                  <canvas id="chart-status"></canvas>
+                  <div class="donut-bg"><div class="donut-bg-circle"></div></div>
+                  <div class="donut-center">
+                    <div class="donut-pct" id="donut-pct">—</div>
+                    <div class="donut-lbl">Healthy</div>
+                  </div>
+                </div>
+                <div class="leg-list">
+                  <div class="leg-item">
+                    <div class="leg-dot" style="background:#78F0C7"></div>
+                    <span class="leg-name">Healthy</span>
+                    <span class="leg-val" id="leg-up">—</span>
+                    <span class="leg-pct" id="leg-up-pct"></span>
+                  </div>
+                  <div class="leg-item">
+                    <div class="leg-dot" style="background:#FFD28C"></div>
+                    <span class="leg-name">Degraded</span>
+                    <span class="leg-val" id="leg-deg">—</span>
+                    <span class="leg-pct" id="leg-deg-pct"></span>
+                  </div>
+                  <div class="leg-item">
+                    <div class="leg-dot" style="background:#FF9DAE"></div>
+                    <span class="leg-name">Down</span>
+                    <span class="leg-val" id="leg-down">—</span>
+                    <span class="leg-pct" id="leg-down-pct"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /row-top -->
+
+        <!-- Row 2: Incident Activity + Recent Activity -->
+        <div class="row-bot">
+
+          <!-- Incident Activity -->
+          <div class="panel" style="display:flex;flex-direction:column;">
+            <div class="chart-hdr">
+              <div class="chart-hdr-left">
+                <div class="panel-hdr-icon">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+                  </svg>
+                </div>
+                <span class="chart-title">Incident Activity</span>
+                <span class="chart-sub" id="activity-period"></span>
+              </div>
+              <select class="period-sel" id="period-sel" onchange="renderActivityChart(allIncidents)">
+                <option value="24">Last 24 hours</option>
+                <option value="12">Last 12 hours</option>
+                <option value="6">Last 6 hours</option>
+                <option value="1">Last 1 hour</option>
+              </select>
+            </div>
+            <div id="activity-chart-wrap" class="chart-body"><canvas id="chart-activity"></canvas></div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="panel">
+            <div class="panel-hdr">
+              <div class="panel-hdr-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </div>
+              <span class="panel-title">Recent Activity</span>
+              <a class="panel-action" onclick="navTo('incidents',document.querySelector('#nav-inc'))">
+                View All
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+            <div class="panel-body" id="activity-log">
+              <div class="empty"><div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div class="empty-text">No activity yet</div></div>
+            </div>
+          </div>
+
+        </div><!-- /row-bot -->
+
+      </div><!-- /dash-panels -->
+    </div><!-- /dashboard -->
+
+    <!-- ─── SERVICES ─────────────────────────────────────── -->
+    <div class="page" id="page-services">
+      <div class="ph2">Monitored Services</div>
+      <div class="psub">All services registered in the RESILIX platform</div>
+      <div class="panel">
+        <div class="panel-hdr">
+          <div class="panel-hdr-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <span class="panel-title">Service Registry</span>
+          <button class="btn btn-ghost btn-sm" onclick="loadServices()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="services-table"><div class="loading"><div class="spinner"></div> Loading...</div></div>
+      </div>
+    </div>
+
+    <!-- ─── INCIDENTS ─────────────────────────────────────── -->
+    <div class="page" id="page-incidents">
+      <div class="ph2">Incident Management</div>
+      <div class="psub">Trigger and track incidents across services</div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="panel-hdr">
+          <div class="panel-hdr-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <span class="panel-title">Trigger New Incident</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-row">
+            <select id="incident-service"><option value="">Select service...</option></select>
+            <button class="btn btn-danger" onclick="triggerIncident()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;vertical-align:-2px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Trigger Incident
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-hdr">
+          <div class="panel-hdr-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <span class="panel-title">Incident Log</span>
+          <button class="btn btn-ghost btn-sm" onclick="loadIncidents()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="incidents-table"><div class="loading"><div class="spinner"></div> Loading...</div></div>
+      </div>
+    </div>
+
+    <!-- ─── RECOVERY ─────────────────────────────────────── -->
+    <div class="page" id="page-recovery">
+      <div class="ph2">Recovery Actions</div>
+      <div class="psub">Accept or reject recovery proposals for affected services</div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="panel-hdr">
+          <div class="panel-hdr-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          </div>
+          <span class="panel-title">Issue Recovery Decision</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-row">
+            <select id="recovery-service"><option value="">Select service...</option></select>
+            <button class="btn btn-success" onclick="acceptRecovery()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;vertical-align:-2px"><polyline points="20 6 9 17 4 12"/></svg>Accept
+            </button>
+            <button class="btn btn-danger"  onclick="rejectRecovery()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="margin-right:5px;vertical-align:-2px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Reject
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-hdr">
+          <div class="panel-hdr-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <span class="panel-title">Recovery Action Log</span>
+          <button class="btn btn-ghost btn-sm" onclick="loadRecoveryActions()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="recovery-table"><div class="loading"><div class="spinner"></div> Loading...</div></div>
+      </div>
+    </div>
+
+    <!-- ─── RUNBOOKS ──────────────────────────────────────── -->
+    <div class="page" id="page-runbooks">
+      <div class="ph2">Runbooks</div>
+      <div class="psub">Recovery procedures for each service type</div>
+      <div class="panel">
+        <div class="panel-hdr">
+          <div class="panel-hdr-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <span class="panel-title">Runbook Registry</span>
+          <button class="btn btn-ghost btn-sm" onclick="loadRunbooks()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="runbooks-table"><div class="loading"><div class="spinner"></div> Loading...</div></div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /main-wrapper -->
+
+<div class="toast-container" id="toasts"></div>
+
+<script>
+  const API = 'http://localhost:9000';
+  const charts = {};
+
+  // ── THEME ──────────────────────────────────────────────────
+  function applyTheme(light) {
+    document.documentElement.classList.toggle('light', light);
+    document.getElementById('theme-btn').innerHTML = light
+      ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark`
+      : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg> Light`;
+  }
+  function toggleTheme() {
+    const isLight = !document.documentElement.classList.contains('light');
+    applyTheme(isLight);
+    localStorage.setItem('resilix-theme', isLight ? 'light' : 'dark');
+    setTimeout(() => loadCharts(), 50);
+  }
+  applyTheme(localStorage.getItem('resilix-theme') === 'light');
+
+  // ── CLOCK ──────────────────────────────────────────────────
+  const clockEl = document.getElementById('current-time');
+  function tick() { clockEl.textContent = new Date().toLocaleTimeString(); }
+  tick(); setInterval(tick, 1000);
+
+  // ── NAV ────────────────────────────────────────────────────
+  const PAGE_META = {
+    dashboard: {
+      title: 'Dashboard', sub: 'Real-time overview of RESILIX platform health',
+      icon: `<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>`
+    },
+    services: {
+      title: 'Services', sub: 'All monitored services',
+      icon: `<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>`
+    },
+    incidents: {
+      title: 'Incidents', sub: 'Trigger and track incidents',
+      icon: `<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`
+    },
+    recovery: {
+      title: 'Recovery', sub: 'Accept or reject recovery proposals',
+      icon: `<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>`
+    },
+    runbooks: {
+      title: 'Runbooks', sub: 'Recovery procedures for each service type',
+      icon: `<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>`
+    },
+  };
+  function navTo(name, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-'+name).classList.add('active');
+    if (el) el.classList.add('active');
+    const meta = PAGE_META[name];
+    document.getElementById('hdr-page-title').textContent = meta.title;
+    document.getElementById('hdr-page-sub').textContent   = meta.sub;
+    document.getElementById('hdr-icon-box').innerHTML =
+      `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${meta.icon}</svg>`;
+    if (name==='dashboard') { loadDashboard(); loadCharts(); loadRecentActivity(); }
+    if (name==='services')  loadServices();
+    if (name==='incidents') loadIncidents();
+    if (name==='recovery')  loadRecoveryActions();
+    if (name==='runbooks')  loadRunbooks();
+  }
+
+  // ── TOAST ──────────────────────────────────────────────────
+  function toast(msg, type='info') {
+    const cl = {success:'var(--status-healthy)',error:'var(--status-down)',info:'var(--status-info)',warning:'var(--status-degraded)'};
+    const ic = {success:'✓',error:'✕',info:'ℹ',warning:'⚠'};
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<span style="color:${cl[type]};font-size:15px">${ic[type]}</span>${msg}`;
+    document.getElementById('toasts').appendChild(t);
+    setTimeout(() => t.remove(), 3200);
+  }
+
+  // ── SVC ICON SVG BY SERVICE NAME ───────────────────────────
+  function svcIconSvg(name, color) {
+    const n = (name || '').toLowerCase();
+    // CreditCard for payment
+    if (n.includes('payment')) {
+      return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+      </svg>`;
+    }
+    // ShieldCheck for auth
+    if (n.includes('auth')) {
+      return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+      </svg>`;
+    }
+    // Package for inventory
+    if (n.includes('inventor')) {
+      return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+      </svg>`;
+    }
+    // Bell for notification
+    if (n.includes('notif')) {
+      return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>`;
+    }
+    // Generic server for anything else
+    return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6" width="20" height="5" rx="2"/><rect x="2" y="13" width="20" height="5" rx="2"/>
+      <circle cx="17.5" cy="8.5" r="1.2" fill="${color}" stroke="none"/><circle cx="17.5" cy="15.5" r="1.2" fill="${color}" stroke="none"/>
+    </svg>`;
+  }
+
+  // Icon background by service name
+  function svcIconBgByName(name) {
+    const n = (name || '').toLowerCase();
+    if (n.includes('payment'))  return 'linear-gradient(135deg,#0E5A5A,#1C8080)';  // teal/cyan
+    if (n.includes('auth'))     return 'linear-gradient(135deg,#0E5440,#1C7A5A)';  // emerald green
+    if (n.includes('inventor')) return 'linear-gradient(135deg,#5A3030,#7A4848)';  // muted coral
+    if (n.includes('notif'))    return 'linear-gradient(135deg,#5A4A10,#7A6818)';  // muted amber
+    // Status-based fallback
+    return 'linear-gradient(135deg,#164E4E,#23776C)';
+  }
+
+  // Icon color by service name
+  function svcIconColorByName(name) {
+    const n = (name || '').toLowerCase();
+    if (n.includes('payment'))  return '#36BFA9';  // teal
+    if (n.includes('auth'))     return '#78F0C7';  // emerald
+    if (n.includes('inventor')) return '#FF9DAE';  // coral
+    if (n.includes('notif'))    return '#FFD28C';  // amber
+    return '#7DC8F7';
+  }
+
+  function svcIconColor(status) {
+    if (status==='UP')       return '#78F0C7';
+    if (status==='DOWN')     return '#FF9DAE';
+    if (status==='DEGRADED') return '#FFD28C';
+    return '#7DC8F7';
+  }
+
+  function sBadge(st) {
+    if (st==='UP')       return `<span class="badge b-up"><span class="bd"></span>UP</span>`;
+    if (st==='DOWN')     return `<span class="badge b-down"><span class="bd"></span>DOWN</span>`;
+    if (st==='DEGRADED') return `<span class="badge b-degraded"><span class="bd"></span>DEGRADED</span>`;
+    if (st==='PUBLISHED'||st==='ACCEPTED') return `<span class="badge b-up"><span class="bd"></span>${st}</span>`;
+    if (st==='FAILED'||st==='REJECTED')    return `<span class="badge b-down"><span class="bd"></span>${st}</span>`;
+    return `<span class="badge b-blue"><span class="bd"></span>${st}</span>`;
+  }
+
+  function aBadge(a) {
+    if (a==='RESTART_POD')         return `<span class="action-restart">↺ RESTART_POD</span>`;
+    if (a==='FAILOVER_TO_REPLICA') return `<span class="action-failover">⇄ FAILOVER_TO_REPLICA</span>`;
+    if (a==='SCALE_UP')            return `<span class="action-scale">↑ SCALE_UP</span>`;
+    return a;
+  }
+
+  // ── LOAD DASHBOARD ─────────────────────────────────────────
+  async function loadDashboard() {
+    try {
+      const r = await fetch(`${API}/services`);
+      const data = await r.json();
+      const up  = data.filter(s=>s.status==='UP').length;
+      const dn  = data.filter(s=>s.status==='DOWN').length;
+      const dg  = data.filter(s=>s.status==='DEGRADED').length;
+      const tot = data.length;
+
+      document.getElementById('stat-total').textContent    = tot;
+      document.getElementById('stat-up').textContent       = up;
+      document.getElementById('stat-down').textContent     = dn;
+      document.getElementById('stat-degraded').textContent = dg;
+
+      const pct = tot ? Math.round(up/tot*100) : 0;
+      document.getElementById('donut-pct').textContent    = pct+'%';
+      document.getElementById('leg-up').textContent       = up;
+      document.getElementById('leg-deg').textContent      = dg;
+      document.getElementById('leg-down').textContent     = dn;
+      document.getElementById('leg-up-pct').textContent   = tot ? `(${Math.round(up/tot*100)}%)` : '';
+      document.getElementById('leg-deg-pct').textContent  = tot ? `(${Math.round(dg/tot*100)}%)` : '';
+      document.getElementById('leg-down-pct').textContent = tot ? `(${Math.round(dn/tot*100)}%)` : '';
+
+      // Service rows — service-specific icons
+      document.getElementById('dashboard-services').innerHTML = data.map(s => {
+        const iconBg    = svcIconBgByName(s.name);
+        const iconColor = svcIconColorByName(s.name);
+        const icon      = svcIconSvg(s.name, iconColor);
+        return `
+        <div class="svc-row">
+          <div class="svc-icon-box" style="background:${iconBg}">${icon}</div>
+          <div>
+            <div class="svc-name">${s.name}</div>
+            <div class="svc-id">${s.id}</div>
+          </div>
+          <div class="svc-endpoint" title="${s.endpoint}">${s.endpoint}</div>
+          ${sBadge(s.status)}
+        </div>`;
+      }).join('');
+
+      document.getElementById('system-status').textContent =
+        (dn===0&&dg===0) ? 'All systems operational' : `${dn} down, ${dg} degraded`;
+
+      const b = document.getElementById('inc-badge');
+      b.textContent = dn;
+      b.style.display = dn>0 ? 'inline-block' : 'none';
+
+    } catch(e) {
+      document.getElementById('dashboard-services').innerHTML =
+        `<div class="empty"><div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="empty-text">Could not connect to gateway.<br>Make sure the platform is running.</div></div>`;
+      document.getElementById('system-status').textContent = 'Cannot connect';
+    }
+  }
+
+  function refreshDashboard(btn) {
+    btn.classList.add('spinning');
+    Promise.all([loadDashboard(), loadCharts(), loadRecentActivity()])
+      .finally(() => setTimeout(() => btn.classList.remove('spinning'), 600));
+  }
+
+  // ── CHARTS ─────────────────────────────────────────────────
+  function cc() {
+    const l = document.documentElement.classList.contains('light');
+    return {
+      text:  l ? '#042220' : '#F0FFFC',
+      muted: l ? '#3D7C78' : '#82AAA5',
+      grid:  l ? 'rgba(91,189,181,.2)' : 'rgba(36,92,90,.55)',
+      tip:   l ? '#ffffff' : '#104747',
+    };
+  }
+  function destroyChart(id) { if(charts[id]){charts[id].destroy();delete charts[id];} }
+
+  let allIncidents = [];
+
+  function renderActivityChart(incidents) {
+    destroyChart('activity');
+    const hours  = parseInt(document.getElementById('period-sel')?.value || '24');
+    const wrap   = document.getElementById('activity-chart-wrap');
+
+    const nowUtcMs = Date.now();
+
+    const buckets = Array.from({length: hours}, (_, i) => {
+      const bucketMs = nowUtcMs - (hours - 1 - i) * 3600000;
+      const flooredMs = bucketMs - (bucketMs % 3600000);
+      const h = new Date(flooredMs);
+      return {
+        label: h.getUTCHours().toString().padStart(2,'0') + ':00',
+        count: 0,
+        epochMs: flooredMs
+      };
+    });
+
+    const cutoff = buckets[0].epochMs;
+
+    incidents.forEach(inc => {
+      if (!inc.triggeredAt) return;
+      const raw = inc.triggeredAt;
+      const tsStr = /Z|[+-]\d{2}:?\d{2}$/.test(raw) ? raw : raw + 'Z';
+      const d = new Date(tsStr);
+      const dMs = d.getTime();
+      if (dMs < cutoff) return;
+      const incFloor = dMs - (dMs % 3600000);
+      const idx = buckets.findIndex(b => b.epochMs === incFloor);
+      if (idx !== -1) buckets[idx].count++;
+    });
+
+    const labels     = buckets.map(b => b.label);
+    const values     = buckets.map(b => b.count);
+    const eventCount = values.reduce((a, v) => a + v, 0);
+
+    wrap.innerHTML = '<canvas id="chart-activity"></canvas>';
+
+    if (eventCount === 0) {
+      wrap.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center">
+        <div class="no-data-state">
+          <div class="no-data-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="no-data-title">No incidents in this period</div>
+          <div class="no-data-sub">Incident events will appear here as they are triggered.</div>
+        </div></div>`;
+      document.getElementById('activity-period').textContent = `(last ${hours}h · 0 events)`;
+      return;
+    }
+
+    const c        = cc();
+    const tickStep = Math.max(1, Math.round(hours / 8));
+    const ctx      = document.getElementById('chart-activity').getContext('2d');
+
+    charts['activity'] = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Incidents',
+          data: values,
+          backgroundColor: values.map(v => v > 0 ? 'rgba(255,157,174,0.72)' : 'rgba(94,220,193,0.07)'),
+          borderColor:     values.map(v => v > 0 ? '#FF9DAE'              : 'rgba(94,220,193,0.15)'),
+          borderWidth: 1,
+          borderRadius: 4,
+          barThickness: Math.max(6, Math.min(40, Math.floor(560 / hours))),
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: c.tip, titleColor: c.text, bodyColor: c.text,
+            callbacks: { label: ctx => `${ctx.raw} incident${ctx.raw !== 1 ? 's' : ''}` }
+          }
+        },
+        scales: {
+          x: {
+            ticks: {
+              color: c.muted, font: { size: 10 }, maxRotation: 0,
+              callback: (_, i) => i % tickStep === 0 ? labels[i] : '',
+            },
+            grid: { display: false },
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: c.muted, font: { size: 10 }, stepSize: 1, precision: 0 },
+            grid: { color: c.grid, drawBorder: false },
+          }
+        }
+      }
+    });
+
+    document.getElementById('activity-period').textContent =
+      `(last ${hours}h · ${eventCount} event${eventCount !== 1 ? 's' : ''})`;
+  }
+
+  function renderDonut(data) {
+    destroyChart('status');
+    const c = cc();
+    const up = data.filter(s=>s.status==='UP').length;
+    const dg = data.filter(s=>s.status==='DEGRADED').length;
+    const dn = data.filter(s=>s.status==='DOWN').length;
+    const ctx = document.getElementById('chart-status').getContext('2d');
+    charts['status'] = new Chart(ctx, {
+      type:'doughnut',
+      data:{labels:['Healthy','Degraded','Down'],datasets:[{data:[up,dg,dn],backgroundColor:['#78F0C7','#FFD28C','#FF9DAE'],borderWidth:0,hoverOffset:6}]},
+      options:{cutout:'62%',plugins:{legend:{display:false},tooltip:{backgroundColor:c.tip,titleColor:c.text,bodyColor:c.text}}}
+    });
+  }
+
+  async function loadCharts() {
+    try {
+      const [svcRes, incRes] = await Promise.all([fetch(`${API}/services`), fetch(`${API}/incidents`)]);
+      renderDonut(await svcRes.json());
+      allIncidents = await incRes.json();
+      renderActivityChart(allIncidents);
+    } catch(e) {}
+  }
+
+  // ── RECENT ACTIVITY ────────────────────────────────────────
+  async function loadRecentActivity() {
+    const el = document.getElementById('activity-log');
+    try {
+      const [incRes, recRes, svcRes] = await Promise.all([
+        fetch(`${API}/incidents`), fetch(`${API}/recovery-actions`), fetch(`${API}/services`)
+      ]);
+      const incidents  = await incRes.json();
+      const recoveries = await recRes.json();
+      const services   = svcRes.ok ? await svcRes.json() : [];
+      const nameMap    = Object.fromEntries(services.map(s=>[s.id,s.name]));
+
+      const events = [
+        ...incidents.map(i=>({
+          time:i.triggeredAt,
+          title:i.status==='FAILED'?'Incident failed to publish':'Incident triggered',
+          sub:nameMap[i.serviceId]||i.serviceId,
+          color:'#FF9DAE', bg:'rgba(255,157,174,.18)', sort:i.triggeredAt||''
+        })),
+        ...recoveries.map(r=>({
+          time:r.decidedAt,
+          title:r.decision==='ACCEPTED'?'Recovery accepted':'Recovery rejected',
+          sub:nameMap[r.serviceId]||r.serviceId,
+          color:r.decision==='ACCEPTED'?'#78F0C7':'#FFD28C',
+          bg:r.decision==='ACCEPTED'?'rgba(120,240,199,.18)':'rgba(255,210,140,.18)',
+          sort:r.decidedAt||''
+        }))
+      ];
+      events.sort((a,b)=>(b.sort>a.sort?1:-1));
+      const recent = events.slice(0,7);
+
+      if (!recent.length) {
+        el.innerHTML=`<div class="empty"><div class="empty-icon" style="font-size:28px;margin-bottom:8px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div><div class="empty-text">No activity yet</div></div>`;
+        return;
+      }
+      el.innerHTML = `<div class="act-list">${recent.map((a,i)=>{
+        const ts = a.time ? new Date(a.time).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—';
+        return `<div class="act-item">
+          <div class="act-time">${ts}</div>
+          <div class="act-track">
+            <div class="act-marker" style="background:${a.bg}">
+              <div class="act-dot-inner" style="background:${a.color}"></div>
+            </div>
+          </div>
+          <div>
+            <div class="act-title" style="color:${a.color}">${a.title}</div>
+            <div class="act-sub">${a.sub}</div>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    } catch(e) {
+      el.innerHTML=`<div class="empty"><div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="empty-text">Could not load activity</div></div>`;
+    }
+  }
+
+  // ── LOAD SERVICES ──────────────────────────────────────────
+  async function loadServices() {
+    document.getElementById('services-table').innerHTML=`<div class="loading"><div class="spinner"></div> Loading...</div>`;
+    try {
+      const data = await (await fetch(`${API}/services`)).json();
+      document.getElementById('services-table').innerHTML=`<table>
+        <thead><tr><th>ID</th><th>Name</th><th>Endpoint</th><th>Status</th></tr></thead>
+        <tbody>${data.map(s=>`<tr>
+          <td style="color:var(--text-muted);font-family:monospace">${s.id}</td>
+          <td style="font-weight:600">${s.name}</td>
+          <td style="font-family:monospace;font-size:11px;color:var(--text-muted)">${s.endpoint}</td>
+          <td>${sBadge(s.status)}</td></tr>`).join('')}</tbody></table>`;
+    } catch(e) {
+      document.getElementById('services-table').innerHTML=`<div class="empty"><div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="empty-text">Failed to load services</div></div>`;
+    }
+  }
+
+  async function loadIncidents() {
+    document.getElementById('incidents-table').innerHTML=`<div class="loading"><div class="spinner"></div> Loading...</div>`;
+    try {
+      const data = await (await fetch(`${API}/incidents`)).json();
+      if (!data.length){document.getElementById('incidents-table').innerHTML=`<div class="empty"><div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="empty-text">No incidents recorded</div></div>`;return;}
+      document.getElementById('incidents-table').innerHTML=`<table>
+        <thead><tr><th>#</th><th>Service ID</th><th>Status</th><th>Triggered At</th></tr></thead>
+        <tbody>${data.map(i=>`<tr><td style="color:var(--text-muted)">${i.id}</td><td style="font-weight:600">${i.serviceId}</td><td>${sBadge(i.status)}</td><td style="color:var(--text-muted);font-size:12px">${i.triggeredAt||'—'}</td></tr>`).join('')}</tbody></table>`;
+    } catch(e) {
+      document.getElementById('incidents-table').innerHTML=`<div class="empty"><div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="empty-text">Failed to load incidents</div></div>`;
+    }
+  }
+
+  async function loadRecoveryActions() {
+    document.getElementById('recovery-table').innerHTML=`<div class="loading"><div class="spinner"></div> Loading...</div>`;
+    try {
+      const data = await (await fetch(`${API}/recovery-actions`)).json();
+      if (!data.length){document.getElementById('recovery-table').innerHTML=`<div class="empty"><div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="empty-text">No recovery actions recorded</div></div>`;return;}
+      document.getElementById('recovery-table').innerHTML=`<table>
+        <thead><tr><th>#</th><th>Service ID</th><th>Decision</th><th>Decided At</th></tr></thead>
+        <tbody>${data.map(r=>`<tr><td style="color:var(--text-muted)">${r.id}</td><td style="font-weight:600">${r.serviceId}</td><td>${sBadge(r.decision)}</td><td style="color:var(--text-muted);font-size:12px">${r.decidedAt||'—'}</td></tr>`).join('')}</tbody></table>`;
+    } catch(e) {
+      document.getElementById('recovery-table').innerHTML=`<div class="empty"><div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="empty-text">Failed to load recovery actions</div></div>`;
+    }
+  }
+
+  async function loadRunbooks() {
+    document.getElementById('runbooks-table').innerHTML=`<div class="loading"><div class="spinner"></div> Loading...</div>`;
+    try {
+      const data = await (await fetch(`${API}/runbooks`)).json();
+      document.getElementById('runbooks-table').innerHTML=`<table>
+        <thead><tr><th>ID</th><th>Service Type</th><th>Recovery Action</th><th>On-Call Team</th></tr></thead>
+        <tbody>${data.map(r=>`<tr><td style="color:var(--text-muted);font-family:monospace">${r.id}</td><td style="font-weight:600">${r.serviceType}</td><td>${aBadge(r.recoveryAction)}</td><td><span class="badge b-blue">${r.oncallTeam}</span></td></tr>`).join('')}</tbody></table>`;
+    } catch(e) {
+      document.getElementById('runbooks-table').innerHTML=`<div class="empty"><div class="empty-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="empty-text">Failed to load runbooks</div></div>`;
+    }
+  }
+
+  // ── ACTIONS ────────────────────────────────────────────────
+  async function triggerIncident() {
+    const sel=document.getElementById('incident-service');
+    const svcId=sel.value,svcName=sel.selectedOptions[0]?.text||svcId;
+    if(!svcId){toast('Please select a service','warning');return;}
+    try{
+      const r=await fetch(`${API}/trigger-incident/${svcId}`,{method:'POST'});
+      if(r.ok){toast(`Incident triggered for ${svcName}`,'success');loadIncidents();loadRecentActivity();loadCharts();}
+      else toast('Failed to trigger incident','error');
+    }catch(e){toast('Gateway unreachable','error');}
+  }
+
+  async function acceptRecovery() {
+    const sel=document.getElementById('recovery-service');
+    const svcId=sel.value,svcName=sel.selectedOptions[0]?.text||svcId;
+    if(!svcId){toast('Please select a service','warning');return;}
+    try{
+      const r=await fetch(`${API}/accept-recovery/${svcId}`,{method:'POST'});
+      if(r.ok){toast(`Recovery accepted for ${svcName}`,'success');loadRecoveryActions();loadRecentActivity();}
+      else toast('Failed to accept recovery','error');
+    }catch(e){toast('Gateway unreachable','error');}
+  }
+
+  async function rejectRecovery() {
+    const sel=document.getElementById('recovery-service');
+    const svcId=sel.value,svcName=sel.selectedOptions[0]?.text||svcId;
+    if(!svcId){toast('Please select a service','warning');return;}
+    try{
+      const r=await fetch(`${API}/reject-recovery/${svcId}`,{method:'POST'});
+      if(r.ok){toast(`Recovery rejected for ${svcName}`,'warning');loadRecoveryActions();loadRecentActivity();}
+      else toast('Failed to reject recovery','error');
+    }catch(e){toast('Gateway unreachable','error');}
+  }
+
+  async function populateServiceDropdowns() {
+    try{
+      const data=await(await fetch(`${API}/services`)).json();
+      const opts=data.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+      ['incident-service','recovery-service'].forEach(id=>{
+        const sel=document.getElementById(id);
+        if(sel) sel.innerHTML=`<option value="">Select service...</option>${opts}`;
+      });
+    }catch(e){}
+  }
+
+  // ── INIT ───────────────────────────────────────────────────
+  loadDashboard();
+  loadCharts();
+  loadRecentActivity();
+  populateServiceDropdowns();
+</script>
+</body>
+</html>
