@@ -582,33 +582,39 @@
     #login-screen{
       position:fixed;inset:0;z-index:9999;
       display:flex;align-items:center;justify-content:center;
-      background:radial-gradient(ellipse at 30% 60%,#0A4E50 0%,#062F30 50%,#041E1F 100%);
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 50%, #0D5E60 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 30%, #0A4A4C 0%, transparent 55%),
+        linear-gradient(160deg, #083A3C 0%, #052A2C 50%, #031A1C 100%);
       overflow:hidden;
     }
     #login-screen::before{
-      content:'';position:absolute;bottom:0;left:0;right:0;height:160px;
-      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 80 C240 20,480 140,720 80 C960 20,1200 140,1440 80 L1440 160 L0 160Z' fill='%230A4040' fill-opacity='.5'/%3E%3Cpath d='M0 110 C200 60,440 160,720 110 C1000 60,1240 160,1440 110 L1440 160 L0 160Z' fill='%23083838' fill-opacity='.6'/%3E%3C/svg%3E") no-repeat bottom/cover;
+      content:'';position:absolute;bottom:0;left:0;right:0;height:180px;
+      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 90 C200 30,440 160,720 90 C1000 20,1240 150,1440 90 L1440 180 L0 180Z' fill='%230C4E50' fill-opacity='.5'/%3E%3Cpath d='M0 120 C180 70,420 170,720 120 C1020 70,1260 160,1440 120 L1440 180 L0 180Z' fill='%230A4244' fill-opacity='.55'/%3E%3Cpath d='M0 150 C240 110,480 180,720 150 C960 110,1200 175,1440 150 L1440 180 L0 180Z' fill='%23083638' fill-opacity='.5'/%3E%3C/svg%3E") no-repeat bottom/cover;
     }
     .login-card{
       position:relative;z-index:1;
-      display:flex;border-radius:20px;overflow:hidden;
-      width:860px;max-width:96vw;min-height:480px;
-      background:linear-gradient(135deg,#0B4040 0%,#0D4A4A 100%);
-      border:1px solid rgba(94,220,193,.22);
-      box-shadow:0 32px 80px rgba(0,0,0,.55),0 0 0 1px rgba(94,220,193,.08);
+      display:flex;border-radius:22px;overflow:hidden;
+      width:900px;max-width:95vw;min-height:500px;
+      border:1px solid rgba(94,220,193,.28);
+      box-shadow:
+        0 0 0 1px rgba(94,220,193,.10),
+        0 24px 60px rgba(0,0,0,.60),
+        0 0 80px rgba(13,90,92,.35);
     }
     .login-left{
-      width:46%;background:linear-gradient(160deg,#0A4848 0%,#0C4E4E 100%);
-      border-right:1px solid rgba(94,220,193,.18);
+      width:46%;
+      background:linear-gradient(160deg,#0D5658 0%,#0A4648 50%,#083A3C 100%);
+      border-right:1px solid rgba(94,220,193,.20);
       display:flex;flex-direction:column;align-items:center;
       justify-content:space-between;padding:36px 32px 0;
       position:relative;overflow:hidden;
     }
     .login-left::after{
-      content:'';position:absolute;bottom:0;left:0;right:0;height:80px;
-      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 C80 10,160 70,240 40 C320 10,380 60,400 40 L400 80 L0 80Z' fill='%23062F30' fill-opacity='.7'/%3E%3Cpath d='M0 60 C80 35,160 80,280 55 C360 38,390 70,400 60 L400 80 L0 80Z' fill='%23062F30' fill-opacity='.5'/%3E%3C/svg%3E") no-repeat bottom/cover;
+      content:'';position:absolute;bottom:0;left:0;right:0;height:88px;
+      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 44 C80 14,160 74,240 44 C320 14,380 64,400 44 L400 88 L0 88Z' fill='%23083A3C' fill-opacity='.85'/%3E%3Cpath d='M0 64 C80 40,160 84,280 60 C360 42,390 74,400 64 L400 88 L0 88Z' fill='%23062E30' fill-opacity='.7'/%3E%3C/svg%3E") no-repeat bottom/cover;
     }
-    .login-brand{display:flex;align-items:center;gap:12px;align-self:flex-start;}
+    .login-brand{display:flex;align-items:center;align-self:stretch;padding-bottom:4px;}
     .login-brand-name{font-size:24px;font-weight:800;letter-spacing:3px;color:var(--text-primary);}
     .login-brand-sub{font-size:11px;color:var(--text-muted);letter-spacing:.8px;margin-top:3px;text-transform:uppercase;}
     .login-illus{margin:16px 0 0;display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:1;padding-bottom:72px;}
@@ -617,52 +623,55 @@
     .login-right{
       flex:1;display:flex;flex-direction:column;justify-content:center;
       padding:44px 44px;
+      background:linear-gradient(160deg,#0C4A4C 0%,#0A3E40 60%,#083438 100%);
     }
     .login-title{font-size:28px;font-weight:800;color:var(--text-primary);margin-bottom:6px;}
     .login-hint{font-size:13.5px;color:var(--text-secondary);margin-bottom:32px;}
     .login-field{margin-bottom:18px;}
-    .login-label{display:block;font-size:12.5px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;letter-spacing:.3px;}
+    .login-label{display:block;font-size:12.5px;font-weight:600;color:#A0CCC8;margin-bottom:8px;letter-spacing:.3px;}
     .login-input-wrap{
       display:flex;align-items:center;
-      background:#0C3E3E;border:1.5px solid var(--border-secondary);
+      background:rgba(255,255,255,.07);
+      border:1.5px solid rgba(94,220,193,.35);
       border-radius:12px;overflow:hidden;
       transition:border-color .18s,box-shadow .18s;
     }
     .login-input-wrap:focus-within{
-      border-color:var(--brand-teal);
-      box-shadow:0 0 0 3px rgba(54,191,169,.18);
+      border-color:#5EDCC1;
+      box-shadow:0 0 0 3px rgba(94,220,193,.18);
+      background:rgba(255,255,255,.10);
     }
     .login-input-icon{
       width:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-      color:var(--text-muted);
+      color:#7DEBD2;
     }
     .login-input-wrap input{
       flex:1;background:transparent;border:none;outline:none;
-      font:500 14px/1 'Inter',sans-serif;color:var(--text-primary);
+      font:500 14px/1 'Inter',sans-serif;color:#E8FFFE;
       padding:14px 14px 14px 0;
     }
-    .login-input-wrap input::placeholder{color:var(--text-disabled);}
+    .login-input-wrap input::placeholder{color:rgba(180,220,215,.55);}
     .pw-toggle{
       width:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-      color:var(--text-muted);cursor:pointer;background:none;border:none;padding:0;
-      transition:color .15s;
+      color:#7DEBD2;cursor:pointer;background:none;border:none;padding:0;
+      transition:color .15s;opacity:.7;
     }
-    .pw-toggle:hover{color:var(--brand-mint);}
+    .pw-toggle:hover{color:var(--brand-mint);opacity:1;}
     .login-forgot{
       display:block;text-align:right;font-size:12.5px;font-weight:600;
-      color:var(--brand-teal);text-decoration:none;margin-top:-10px;margin-bottom:28px;
+      color:#5EDCC1;text-decoration:none;margin-top:-10px;margin-bottom:28px;
       cursor:pointer;transition:color .15s;
     }
-    .login-forgot:hover{color:var(--brand-mint);}
+    .login-forgot:hover{color:#7DEBD2;}
     .login-btn{
       width:100%;padding:15px;border:none;border-radius:12px;cursor:pointer;
-      background:linear-gradient(90deg,#36BFA9,#5EDCC1);
-      font:700 15px/1 'Inter',sans-serif;color:#062F30;letter-spacing:.4px;
+      background:linear-gradient(90deg,#2DB8A2 0%,#5EDCC1 50%,#7DEBD2 100%);
+      font:700 15px/1 'Inter',sans-serif;color:#052A2C;letter-spacing:.4px;
       display:flex;align-items:center;justify-content:center;gap:10px;
-      transition:opacity .18s,box-shadow .18s;
-      box-shadow:0 4px 20px rgba(54,191,169,.35);
+      transition:opacity .18s,box-shadow .18s,transform .1s;
+      box-shadow:0 4px 24px rgba(54,191,169,.45);
     }
-    .login-btn:hover{opacity:.92;box-shadow:0 6px 24px rgba(54,191,169,.5);}
+    .login-btn:hover{opacity:.93;box-shadow:0 6px 30px rgba(54,191,169,.55);transform:translateY(-1px);}
     .login-btn:active{transform:scale(.99);}
     .login-error{
       display:none;margin-top:14px;padding:11px 14px;border-radius:10px;
@@ -684,33 +693,42 @@
     <!-- Left branding panel -->
     <div class="login-left">
       <div class="login-brand">
-        <!-- Cloud + lightning logo -->
-        <svg width="46" height="40" viewBox="0 0 56 48" fill="none">
+        <!-- RESILIX logo: teal cloud + yellow bolt + green leaves, matching reference -->
+        <svg width="210" height="68" viewBox="0 0 320 90" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="lcg" x1="4" y1="6" x2="42" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#B8F4E6"/>
-              <stop offset="100%" stop-color="#4DD8BE"/>
-            </linearGradient>
-            <linearGradient id="lcg2" x1="4" y1="14" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#7DEBD2"/>
-              <stop offset="100%" stop-color="#36BFA9"/>
+            <linearGradient id="cloudTop" x1="10" y1="10" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A8EEE2"/>
+              <stop offset="100%" stop-color="#3EC8B0"/>
             </linearGradient>
           </defs>
-          <!-- back cloud (lighter) -->
-          <path d="M38 22C38 18.1 34.9 15 31 15C29.6 15 28.3 15.4 27.2 16.2C26.3 14.3 24.3 13 22 13C18.7 13 16 15.7 16 19C16 19.1 16 19.2 16 19.3C14.3 19.7 13 21.2 13 23C13 25 14.6 26.6 16.6 26.6H38C39.9 26.6 41.4 25.1 41.4 23.2C41.4 21.4 40.1 19.9 38.4 19.7C38.1 20.4 38 21.2 38 22Z" fill="url(#lcg)" opacity=".55"/>
-          <!-- main cloud -->
-          <path d="M34 20C34 16.7 31.3 14 28 14C25.9 14 24.1 15.1 23.1 16.7C22.5 16.3 21.8 16 21 16C19.1 16 17.5 17.4 17.2 19.2C15.9 19.6 15 20.8 15 22.2C15 23.9 16.4 25.2 18.1 25.2H34C35.7 25.2 37 23.9 37 22.2C37 20.6 35.8 19.3 34.2 19.1C34.1 19.4 34 19.7 34 20Z" fill="url(#lcg2)"/>
-          <!-- lightning bolt -->
-          <path d="M27 8L23.5 17H28.5L25 27L36 15.5H31L34.5 8H27Z" fill="#FFD060"/>
-          <!-- mint leaf accents -->
-          <line x1="40" y1="11" x2="44" y2="8"  stroke="#7DEBD2" stroke-width="2"   stroke-linecap="round" opacity=".8"/>
-          <line x1="42" y1="16" x2="47" y2="15" stroke="#7DEBD2" stroke-width="2"   stroke-linecap="round" opacity=".6"/>
-          <line x1="40" y1="21" x2="45" y2="22" stroke="#7DEBD2" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+          <!-- Cloud body — teal with dark outline -->
+          <path d="M18 52C18 44 24.3 37.5 32 37.5C33.6 37.5 35.1 37.8 36.5 38.3C38.5 33.3 43.4 29.8 49.2 29.8C57.2 29.8 63.6 36.3 63.6 44.3C63.6 44.6 63.6 44.9 63.5 45.2C65.8 45.8 67.5 47.9 67.5 50.4C67.5 53.3 65.1 55.7 62.2 55.7H22C19.8 55.7 18 54 18 52Z" fill="url(#cloudTop)" stroke="#1A4A42" stroke-width="2.2"/>
+          <!-- second cloud bump on left -->
+          <path d="M10 54C10 49.6 13.6 46 18 46C18 46 18 55.7 22 55.7H10.5C10.2 55.1 10 54.6 10 54Z" fill="#7DEBD2" stroke="#1A4A42" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Cloud bottom flat -->
+          <rect x="10" y="52" width="57.5" height="4" rx="2" fill="#5ECFB8" opacity=".5"/>
+
+          <!-- Large yellow lightning bolt centered on cloud -->
+          <path d="M48 18L40 42H50L42 68L66 38H54L62 18H48Z" fill="#FFD040" stroke="#C89000" stroke-width="1.2" stroke-linejoin="round"/>
+
+          <!-- Green leaf splashes (top-right of cloud) -->
+          <!-- leaf 1 (top-center) -->
+          <ellipse cx="68" cy="22" rx="6" ry="10" rx="6" ry="10" fill="#44D860" transform="rotate(-30 68 22)"/>
+          <!-- leaf 2 (top-right large) -->
+          <ellipse cx="82" cy="18" rx="7" ry="12" fill="#38C454" transform="rotate(10 82 18)"/>
+          <!-- leaf 3 (right) -->
+          <ellipse cx="88" cy="30" rx="5" ry="9" fill="#44D860" transform="rotate(40 88 30)"/>
+
+          <!-- RESILIX text -->
+          <text x="102" y="52" font-family="'Inter',system-ui,sans-serif" font-weight="900" font-size="38" fill="#E8FFFE" letter-spacing="2">RESILIX</text>
+          <!-- Green leaf accent after text -->
+          <ellipse cx="284" cy="22" rx="6" ry="11" fill="#44D860" transform="rotate(-20 284 22)"/>
+          <ellipse cx="296" cy="30" rx="5" ry="9"  fill="#38C454" transform="rotate(25 296 30)"/>
+          <ellipse cx="303" cy="18" rx="4" ry="8"  fill="#55E870" transform="rotate(-40 303 18)"/>
+
+          <!-- Disaster Recovery Platform subtitle -->
+          <text x="102" y="72" font-family="'Inter',system-ui,sans-serif" font-weight="500" font-size="14" fill="#7DEBD2" letter-spacing=".5">Disaster Recovery Platform</text>
         </svg>
-        <div>
-          <div class="login-brand-name">RESILIX</div>
-          <div class="login-brand-sub">Disaster Recovery Platform</div>
-        </div>
       </div>
 
       <!-- Central illustration — matches reference exactly -->
