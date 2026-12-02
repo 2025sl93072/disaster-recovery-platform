@@ -614,21 +614,23 @@
       content:'';position:absolute;bottom:0;left:0;right:0;height:88px;
       background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 44 C80 14,160 74,240 44 C320 14,380 64,400 44 L400 88 L0 88Z' fill='%23083A3C' fill-opacity='.85'/%3E%3Cpath d='M0 64 C80 40,160 84,280 60 C360 42,390 74,400 64 L400 88 L0 88Z' fill='%23062E30' fill-opacity='.7'/%3E%3C/svg%3E") no-repeat bottom/cover;
     }
-    .login-brand{display:flex;align-items:center;align-self:stretch;padding-bottom:4px;}
-    .login-brand-name{font-size:24px;font-weight:800;letter-spacing:3px;color:var(--text-primary);}
-    .login-brand-sub{font-size:11px;color:var(--text-muted);letter-spacing:.8px;margin-top:3px;text-transform:uppercase;}
+    .login-brand{display:flex;align-items:center;gap:14px;align-self:flex-start;}
+    .login-brand-text{display:flex;flex-direction:column;gap:3px;}
+    .login-brand-row{display:flex;align-items:center;}
+    .login-brand-name{font-size:22px;font-weight:900;letter-spacing:3px;color:#FFFFFF;}
+    .login-brand-sub{font-size:11.5px;color:#7DEBD2;letter-spacing:.5px;}
     .login-illus{margin:16px 0 0;display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:1;padding-bottom:72px;}
-    .login-illus-title{font-size:18px;font-weight:700;color:var(--text-primary);text-align:center;}
-    .login-illus-sub{font-size:12.5px;color:var(--text-secondary);text-align:center;line-height:1.6;max-width:210px;}
+    .login-illus-title{font-size:18px;font-weight:700;color:#FFFFFF;text-align:center;}
+    .login-illus-sub{font-size:13px;color:#9ECFCA;text-align:center;line-height:1.6;max-width:210px;}
     .login-right{
       flex:1;display:flex;flex-direction:column;justify-content:center;
       padding:44px 44px;
       background:linear-gradient(160deg,#0C4A4C 0%,#0A3E40 60%,#083438 100%);
     }
-    .login-title{font-size:28px;font-weight:800;color:var(--text-primary);margin-bottom:6px;}
-    .login-hint{font-size:13.5px;color:var(--text-secondary);margin-bottom:32px;}
+    .login-title{font-size:30px;font-weight:800;color:#FFFFFF;margin-bottom:6px;}
+    .login-hint{font-size:13.5px;color:#9ECFCA;margin-bottom:32px;}
     .login-field{margin-bottom:18px;}
-    .login-label{display:block;font-size:12.5px;font-weight:600;color:#A0CCC8;margin-bottom:8px;letter-spacing:.3px;}
+    .login-label{display:block;font-size:13px;font-weight:600;color:#C8E8E4;margin-bottom:8px;letter-spacing:.2px;}
     .login-input-wrap{
       display:flex;align-items:center;
       background:rgba(255,255,255,.07);
@@ -647,10 +649,10 @@
     }
     .login-input-wrap input{
       flex:1;background:transparent;border:none;outline:none;
-      font:500 14px/1 'Inter',sans-serif;color:#E8FFFE;
+      font:500 14px/1 'Inter',sans-serif;color:#FFFFFF;
       padding:14px 14px 14px 0;
     }
-    .login-input-wrap input::placeholder{color:rgba(180,220,215,.55);}
+    .login-input-wrap input::placeholder{color:rgba(160,210,205,.65);}
     .pw-toggle{
       width:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
       color:#7DEBD2;cursor:pointer;background:none;border:none;padding:0;
@@ -693,42 +695,34 @@
     <!-- Left branding panel -->
     <div class="login-left">
       <div class="login-brand">
-        <!-- RESILIX logo: teal cloud + yellow bolt + green leaves, matching reference -->
-        <svg width="210" height="68" viewBox="0 0 320 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cloud icon -->
+        <svg width="52" height="46" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="cloudTop" x1="10" y1="10" x2="70" y2="70" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#A8EEE2"/>
+            <linearGradient id="cloudG" x1="6" y1="8" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B8F0E4"/>
               <stop offset="100%" stop-color="#3EC8B0"/>
             </linearGradient>
           </defs>
-          <!-- Cloud body — teal with dark outline -->
-          <path d="M18 52C18 44 24.3 37.5 32 37.5C33.6 37.5 35.1 37.8 36.5 38.3C38.5 33.3 43.4 29.8 49.2 29.8C57.2 29.8 63.6 36.3 63.6 44.3C63.6 44.6 63.6 44.9 63.5 45.2C65.8 45.8 67.5 47.9 67.5 50.4C67.5 53.3 65.1 55.7 62.2 55.7H22C19.8 55.7 18 54 18 52Z" fill="url(#cloudTop)" stroke="#1A4A42" stroke-width="2.2"/>
-          <!-- second cloud bump on left -->
-          <path d="M10 54C10 49.6 13.6 46 18 46C18 46 18 55.7 22 55.7H10.5C10.2 55.1 10 54.6 10 54Z" fill="#7DEBD2" stroke="#1A4A42" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Cloud bottom flat -->
-          <rect x="10" y="52" width="57.5" height="4" rx="2" fill="#5ECFB8" opacity=".5"/>
-
-          <!-- Large yellow lightning bolt centered on cloud -->
-          <path d="M48 18L40 42H50L42 68L66 38H54L62 18H48Z" fill="#FFD040" stroke="#C89000" stroke-width="1.2" stroke-linejoin="round"/>
-
-          <!-- Green leaf splashes (top-right of cloud) -->
-          <!-- leaf 1 (top-center) -->
-          <ellipse cx="68" cy="22" rx="6" ry="10" rx="6" ry="10" fill="#44D860" transform="rotate(-30 68 22)"/>
-          <!-- leaf 2 (top-right large) -->
-          <ellipse cx="82" cy="18" rx="7" ry="12" fill="#38C454" transform="rotate(10 82 18)"/>
-          <!-- leaf 3 (right) -->
-          <ellipse cx="88" cy="30" rx="5" ry="9" fill="#44D860" transform="rotate(40 88 30)"/>
-
-          <!-- RESILIX text -->
-          <text x="102" y="52" font-family="'Inter',system-ui,sans-serif" font-weight="900" font-size="38" fill="#E8FFFE" letter-spacing="2">RESILIX</text>
-          <!-- Green leaf accent after text -->
-          <ellipse cx="284" cy="22" rx="6" ry="11" fill="#44D860" transform="rotate(-20 284 22)"/>
-          <ellipse cx="296" cy="30" rx="5" ry="9"  fill="#38C454" transform="rotate(25 296 30)"/>
-          <ellipse cx="303" cy="18" rx="4" ry="8"  fill="#55E870" transform="rotate(-40 303 18)"/>
-
-          <!-- Disaster Recovery Platform subtitle -->
-          <text x="102" y="72" font-family="'Inter',system-ui,sans-serif" font-weight="500" font-size="14" fill="#7DEBD2" letter-spacing=".5">Disaster Recovery Platform</text>
+          <!-- back cloud (lighter, offset up-right) -->
+          <path d="M38 24C38 19.6 34.4 16 30 16C28.4 16 26.9 16.5 25.7 17.3C24.3 14.6 21.5 12.8 18.2 12.8C13.1 12.8 9 16.9 9 22C9 22.2 9 22.4 9 22.6C7.3 23.3 6 25 6 27C6 29.4 7.9 31.3 10.3 31.3H38C40.2 31.3 42 29.5 42 27.3C42 25.2 40.4 23.4 38.3 23.1C38.1 23.4 38 23.7 38 24Z" fill="#7DEBD2" opacity=".5"/>
+          <!-- main cloud -->
+          <path d="M46 28C46 23 42 19 37 19C35.2 19 33.5 19.6 32.1 20.5C30.4 17.4 27.1 15.3 23.3 15.3C17.3 15.3 12.5 20.1 12.5 26.1C12.5 26.3 12.5 26.5 12.5 26.7C10.5 27.4 9 29.3 9 31.5C9 34.3 11.2 36.5 14 36.5H46C48.8 36.5 51 34.3 51 31.5C51 29 49.3 26.9 47 26.3C46.5 27 46 27.5 46 28Z" fill="url(#cloudG)" stroke="#1A5048" stroke-width="1.8"/>
+          <!-- Lightning bolt -->
+          <path d="M33 8L28 22H34L29 38L44 20H37L42 8H33Z" fill="#FFD040" stroke="#B8860B" stroke-width="1" stroke-linejoin="round"/>
         </svg>
+        <!-- Text block -->
+        <div class="login-brand-text">
+          <div class="login-brand-row">
+            <span class="login-brand-name">RESILIX</span>
+            <!-- small green leaf accents -->
+            <svg width="28" height="24" viewBox="0 0 36 30" fill="none" style="margin-left:4px;flex-shrink:0;">
+              <ellipse cx="8"  cy="18" rx="5" ry="9"  fill="#44D860" transform="rotate(-40 8 18)"/>
+              <ellipse cx="18" cy="10" rx="6" ry="10" fill="#38C454" transform="rotate(-10 18 10)"/>
+              <ellipse cx="28" cy="16" rx="4" ry="8"  fill="#55E870" transform="rotate(30 28 16)"/>
+            </svg>
+          </div>
+          <div class="login-brand-sub">Disaster Recovery Platform</div>
+        </div>
       </div>
 
       <!-- Central illustration — matches reference exactly -->
