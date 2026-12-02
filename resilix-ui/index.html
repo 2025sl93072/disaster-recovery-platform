@@ -583,28 +583,29 @@
       position:fixed;inset:0;z-index:9999;
       display:flex;align-items:center;justify-content:center;
       background:
-        radial-gradient(ellipse 70% 60% at 20% 50%, #0D5E60 0%, transparent 60%),
-        radial-gradient(ellipse 50% 50% at 80% 30%, #0A4A4C 0%, transparent 55%),
-        linear-gradient(160deg, #083A3C 0%, #052A2C 50%, #031A1C 100%);
+        radial-gradient(ellipse 70% 60% at 15% 40%, #1A2F5A 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 85% 25%, #0F2347 0%, transparent 50%),
+        radial-gradient(ellipse 60% 50% at 50% 90%, #0A3D3F 0%, transparent 55%),
+        linear-gradient(160deg, #0B1D3A 0%, #0D2040 45%, #0A2E30 100%);
       overflow:hidden;
     }
     #login-screen::before{
-      content:'';position:absolute;bottom:0;left:0;right:0;height:180px;
-      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 90 C200 30,440 160,720 90 C1000 20,1240 150,1440 90 L1440 180 L0 180Z' fill='%230C4E50' fill-opacity='.5'/%3E%3Cpath d='M0 120 C180 70,420 170,720 120 C1020 70,1260 160,1440 120 L1440 180 L0 180Z' fill='%230A4244' fill-opacity='.55'/%3E%3Cpath d='M0 150 C240 110,480 180,720 150 C960 110,1200 175,1440 150 L1440 180 L0 180Z' fill='%23083638' fill-opacity='.5'/%3E%3C/svg%3E") no-repeat bottom/cover;
+      content:'';position:absolute;bottom:0;left:0;right:0;height:200px;
+      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 C200 40,440 170,720 100 C1000 30,1240 160,1440 100 L1440 200 L0 200Z' fill='%230D3D5A' fill-opacity='.45'/%3E%3Cpath d='M0 130 C180 80,420 180,720 130 C1020 80,1260 170,1440 130 L1440 200 L0 200Z' fill='%230A3248' fill-opacity='.5'/%3E%3Cpath d='M0 160 C240 120,480 190,720 160 C960 120,1200 185,1440 160 L1440 200 L0 200Z' fill='%23082840' fill-opacity='.55'/%3E%3C/svg%3E") no-repeat bottom/cover;
     }
     .login-card{
       position:relative;z-index:1;
       display:flex;border-radius:22px;overflow:hidden;
       width:900px;max-width:95vw;min-height:500px;
-      border:1px solid rgba(94,220,193,.28);
+      border:1px solid rgba(80,160,220,.22);
       box-shadow:
-        0 0 0 1px rgba(94,220,193,.10),
-        0 24px 60px rgba(0,0,0,.60),
-        0 0 80px rgba(13,90,92,.35);
+        0 0 0 1px rgba(80,160,220,.08),
+        0 24px 60px rgba(0,0,0,.65),
+        0 0 80px rgba(20,60,120,.30);
     }
     .login-left{
       width:46%;
-      border-right:1px solid rgba(94,220,193,.20);
+      border-right:1px solid rgba(80,160,220,.18);
       position:relative;overflow:hidden;
       display:flex;
     }
@@ -619,48 +620,48 @@
     .login-right{
       flex:1;display:flex;flex-direction:column;justify-content:center;
       padding:44px 44px;
-      background:linear-gradient(160deg,#0C4A4C 0%,#0A3E40 60%,#083438 100%);
+      background:linear-gradient(160deg,#0F2545 0%,#0C1E3C 60%,#0A1C38 100%);
     }
     .login-title{font-size:30px;font-weight:800;color:#FFFFFF;margin-bottom:6px;}
-    .login-hint{font-size:13.5px;color:#9ECFCA;margin-bottom:32px;}
+    .login-hint{font-size:13.5px;color:#9BB8D8;margin-bottom:32px;}
     .login-field{margin-bottom:18px;}
-    .login-label{display:block;font-size:13px;font-weight:600;color:#C8E8E4;margin-bottom:8px;letter-spacing:.2px;}
+    .login-label{display:block;font-size:13px;font-weight:600;color:#C2D8EE;margin-bottom:8px;letter-spacing:.2px;}
     .login-input-wrap{
       display:flex;align-items:center;
-      background:#083638;
-      border:1.5px solid rgba(94,220,193,.35);
+      background:#0C1E3A;
+      border:1.5px solid rgba(80,160,220,.35);
       border-radius:12px;overflow:hidden;
       transition:border-color .18s,box-shadow .18s;
     }
     .login-input-wrap:focus-within{
-      border-color:#5EDCC1;
-      box-shadow:0 0 0 3px rgba(94,220,193,.18);
-      background:#083638;
+      border-color:#5EB0F0;
+      box-shadow:0 0 0 3px rgba(80,160,220,.18);
+      background:#0C1E3A;
     }
     .login-input-icon{
       width:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-      color:#7DEBD2;
+      color:#7DC8F7;
     }
     .login-input-wrap input{
-      flex:1;background:#083638 !important;border:none;outline:none;
+      flex:1;background:#0C1E3A !important;border:none;outline:none;
       font:500 14px/1 'Inter',sans-serif;color:#FFFFFF;
       padding:14px 14px 14px 0;
     }
-    .login-input-wrap input::placeholder{color:rgba(160,210,205,.65);}
+    .login-input-wrap input::placeholder{color:rgba(140,180,220,.60);}
     /* override browser autofill white background */
     .login-input-wrap input:-webkit-autofill,
     .login-input-wrap input:-webkit-autofill:hover,
     .login-input-wrap input:-webkit-autofill:focus{
-      -webkit-box-shadow:0 0 0 1000px #083638 inset !important;
+      -webkit-box-shadow:0 0 0 1000px #0C1E3A inset !important;
       -webkit-text-fill-color:#FFFFFF !important;
       caret-color:#FFFFFF;
     }
     .pw-toggle{
       width:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-      color:#7DEBD2;cursor:pointer;background:none;border:none;padding:0;
+      color:#7DC8F7;cursor:pointer;background:none;border:none;padding:0;
       transition:color .15s;opacity:.7;
     }
-    .pw-toggle:hover{color:var(--brand-mint);opacity:1;}
+    .pw-toggle:hover{color:#A8D8F8;opacity:1;}
     .login-forgot{
       display:block;text-align:right;font-size:12.5px;font-weight:600;
       color:#5EDCC1;text-decoration:none;margin-top:-10px;margin-bottom:28px;
@@ -670,10 +671,10 @@
     .login-btn{
       width:100%;padding:15px;border:none;border-radius:12px;cursor:pointer;
       background:linear-gradient(90deg,#2DB8A2 0%,#5EDCC1 50%,#7DEBD2 100%);
-      font:700 15px/1 'Inter',sans-serif;color:#052A2C;letter-spacing:.4px;
+      font:700 15px/1 'Inter',sans-serif;color:#051E20;letter-spacing:.4px;
       display:flex;align-items:center;justify-content:center;gap:10px;
       transition:opacity .18s,box-shadow .18s,transform .1s;
-      box-shadow:0 4px 24px rgba(54,191,169,.45);
+      box-shadow:0 4px 24px rgba(54,191,169,.40);
     }
     .login-btn:hover{opacity:.93;box-shadow:0 6px 30px rgba(54,191,169,.55);transform:translateY(-1px);}
     .login-btn:active{transform:scale(.99);}
@@ -689,7 +690,7 @@
     .login-bg-icons{
       position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
     }
-    .login-bg-icons svg{position:absolute;opacity:.07;}
+    .login-bg-icons svg{position:absolute;opacity:.06;}
   </style>
 </head>
 <body class="on-login">
