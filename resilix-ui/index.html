@@ -692,6 +692,79 @@
       position:absolute;
       filter:drop-shadow(0 0 10px currentColor) drop-shadow(0 0 3px currentColor);
     }
+
+    /* ── THEME TOGGLE BUTTON (login page) ── */
+    .login-theme-toggle{
+      position:absolute;top:18px;right:22px;z-index:10;
+      display:flex;align-items:center;gap:7px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:30px;padding:7px 14px;
+      font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85);
+      cursor:pointer;transition:background .2s,border-color .2s,color .2s;
+      backdrop-filter:blur(6px);font-family:inherit;
+    }
+    .login-theme-toggle:hover{
+      background:rgba(255,255,255,.14);
+      border-color:rgba(255,255,255,.30);
+      color:#fff;
+    }
+    .login-theme-toggle svg{flex-shrink:0;}
+
+    /* ── LIGHT MODE ── */
+    body.light #login-screen{
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 30%, #C8EEE8 0%, transparent 60%),
+        radial-gradient(ellipse 55% 50% at 90% 20%, #C2DCF5 0%, transparent 55%),
+        radial-gradient(ellipse 50% 55% at 50% 100%, #B8E8E0 0%, transparent 55%),
+        linear-gradient(145deg, #DFF5F0 0%, #D4EAF8 50%, #DCF4EE 100%);
+    }
+    body.light .login-bg-icons svg{
+      filter:drop-shadow(0 0 6px currentColor);
+      opacity:.18 !important;
+    }
+    body.light .login-card{
+      border-color:rgba(30,160,130,.30);
+      box-shadow:0 0 0 1px rgba(30,160,130,.10),0 24px 60px rgba(0,0,0,.15),0 0 60px rgba(20,160,130,.12);
+    }
+    body.light .login-right{
+      background:linear-gradient(160deg,#EBF8F4 0%,#E4F4F8 60%,#EAF6F2 100%);
+    }
+    body.light .login-title{color:#0A3A32;}
+    body.light .login-hint{color:#3A7A70;}
+    body.light .login-label{color:#1A5248;}
+    body.light .login-input-wrap{
+      background:#F0FAF7;
+      border-color:rgba(30,160,130,.40);
+    }
+    body.light .login-input-wrap:focus-within{
+      border-color:#1EC4A0;
+      box-shadow:0 0 0 3px rgba(30,196,160,.15);
+      background:#F0FAF7;
+    }
+    body.light .login-input-wrap input{
+      background:#F0FAF7 !important;
+      color:#0A2820;
+    }
+    body.light .login-input-wrap input:-webkit-autofill,
+    body.light .login-input-wrap input:-webkit-autofill:hover,
+    body.light .login-input-wrap input:-webkit-autofill:focus{
+      -webkit-box-shadow:0 0 0 1000px #F0FAF7 inset !important;
+      -webkit-text-fill-color:#0A2820 !important;
+    }
+    body.light .login-input-wrap input::placeholder{color:rgba(30,100,80,.45);}
+    body.light .login-input-icon{color:#1EC4A0;}
+    body.light .pw-toggle{color:#1EC4A0;}
+    body.light .login-forgot{color:#1A9A80;}
+    body.light .login-theme-toggle{
+      background:rgba(0,0,0,.07);
+      border-color:rgba(0,0,0,.18);
+      color:rgba(10,50,40,.85);
+    }
+    body.light .login-theme-toggle:hover{
+      background:rgba(0,0,0,.12);
+      color:#0A3228;
+    }
   </style>
 </head>
 <body class="on-login">
@@ -700,6 +773,14 @@
      LOGIN SCREEN
 ═══════════════════════════════════════════════════════ -->
 <div id="login-screen">
+
+  <!-- theme toggle -->
+  <button class="login-theme-toggle" id="login-theme-btn" onclick="toggleLoginTheme()">
+    <svg id="login-theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <span id="login-theme-label">Light Mode</span>
+  </button>
 
   <!-- floating bg security/code icons -->
   <div class="login-bg-icons">
@@ -1919,6 +2000,30 @@
     const wrap = document.getElementById('avatar-btn')?.closest('.avatar-wrap');
     if (wrap && !wrap.contains(e.target)) closeAvatarMenu();
   });
+
+  // ── THEME TOGGLE ───────────────────────────────────────────
+  function toggleLoginTheme() {
+    const isLight = document.body.classList.toggle('light');
+    localStorage.setItem('resilix_theme', isLight ? 'light' : 'dark');
+    updateThemeBtn(isLight);
+  }
+  function updateThemeBtn(isLight) {
+    const icon  = document.getElementById('login-theme-icon');
+    const label = document.getElementById('login-theme-label');
+    if (!icon || !label) return;
+    if (isLight) {
+      icon.innerHTML = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+      label.textContent = 'Dark Mode';
+    } else {
+      icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      label.textContent = 'Light Mode';
+    }
+  }
+  // restore saved theme on load
+  if (localStorage.getItem('resilix_theme') === 'light') {
+    document.body.classList.add('light');
+    updateThemeBtn(true);
+  }
 </script>
 </body>
 </html>
