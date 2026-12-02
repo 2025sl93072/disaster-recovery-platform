@@ -733,70 +733,83 @@
         </div>
       </div>
 
-      <!-- Central illustration — matches reference exactly -->
+      <!-- Central illustration -->
       <div class="login-illus">
-        <svg width="220" height="195" viewBox="0 0 220 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="230" height="210" viewBox="0 0 230 210" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="cg1" x1="40" y1="30" x2="130" y2="90" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#A8F0E0"/>
+            <!-- big cloud gradient: light mint top → teal bottom -->
+            <linearGradient id="ilCloudG" x1="50" y1="10" x2="140" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#A8F0E2"/>
               <stop offset="100%" stop-color="#3EC8B0"/>
             </linearGradient>
-            <linearGradient id="cg2" x1="30" y1="50" x2="120" y2="100" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#7DEBD2"/>
-              <stop offset="100%" stop-color="#2DB8A0"/>
+            <!-- server body gradient -->
+            <linearGradient id="ilSrvG" x1="20" y1="120" x2="140" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#2EB8A2"/>
+              <stop offset="100%" stop-color="#1A7A6E"/>
             </linearGradient>
-            <linearGradient id="sg" x1="118" y1="90" x2="148" y2="130" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#3EC8B0"/>
-              <stop offset="100%" stop-color="#1E9E88"/>
+            <!-- server top-face lighter -->
+            <linearGradient id="ilSrvT" x1="20" y1="110" x2="140" y2="130" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#3ECAB4"/>
+              <stop offset="100%" stop-color="#249080"/>
             </linearGradient>
-            <linearGradient id="srv" x1="40" y1="110" x2="150" y2="155" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2DA898"/>
-              <stop offset="100%" stop-color="#1A8070"/>
+            <!-- shield gradient: light teal -->
+            <linearGradient id="ilShG" x1="130" y1="115" x2="175" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#A8EEE2"/>
+              <stop offset="100%" stop-color="#5EDCC1"/>
             </linearGradient>
           </defs>
 
-          <!-- Back cloud (lighter, offset right) -->
-          <path d="M95 68C95 59 102 52 111 52C116.5 52 121.3 54.8 124.2 59C125.8 57.9 127.8 57.2 130 57.2C136.6 57.2 142 62.5 142 69.1V69.4C145.6 70 148.3 73 148.3 76.6C148.3 80.6 145 83.8 141 83.8H97C92.6 83.8 89 80.3 89 76C89 72.3 91.4 69.2 95 68Z" fill="#5EDCC1" opacity=".45"/>
+          <!-- ── BURST RAYS top-right ── -->
+          <!-- yellow ray 1 (top-left angle) -->
+          <line x1="172" y1="38" x2="160" y2="22" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/>
+          <!-- yellow ray 2 (right angle) -->
+          <line x1="183" y1="52" x2="200" y2="46" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/>
+          <!-- cream/pale ray 3 (bottom-right angle) -->
+          <line x1="178" y1="68" x2="196" y2="72" stroke="#F0EAA0" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>
+          <!-- pale ray 4 (diagonal) -->
+          <line x1="168" y1="28" x2="178" y2="14" stroke="#F0EAA0" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
 
-          <!-- Main cloud (front, larger) -->
-          <path d="M72 72C72 61.5 80.5 53 91 53C97.3 53 102.8 56 106.4 60.7C108.3 59.4 110.6 58.6 113.1 58.6C120.3 58.6 126.2 64.4 126.2 71.6V72C130.1 72.6 133 76 133 80C133 84.4 129.4 88 125 88H73C68.1 88 64 83.9 64 79C64 74.7 67 71.1 71 70.3C71.7 70.8 72 71.4 72 72Z" fill="url(#cg1)"/>
+          <!-- ── BIG CLOUD ── -->
+          <!-- main cloud body -->
+          <circle cx="95"  cy="68" r="38" fill="url(#ilCloudG)"/>
+          <circle cx="68"  cy="82" r="26" fill="url(#ilCloudG)"/>
+          <circle cx="124" cy="80" r="22" fill="url(#ilCloudG)"/>
+          <circle cx="110" cy="62" r="28" fill="url(#ilCloudG)"/>
+          <!-- flatten the bottom of the cloud -->
+          <rect x="42" y="82" width="104" height="20" fill="url(#ilCloudG)"/>
+          <!-- inner highlight shimmer -->
+          <ellipse cx="82" cy="58" rx="22" ry="14" fill="#C8F5EC" opacity=".45"/>
 
-          <!-- Cloud highlight bump (top left of main cloud) -->
-          <ellipse cx="80" cy="68" rx="12" ry="10" fill="#B8F4E6" opacity=".5"/>
+          <!-- ── SERVER RACK — top tier ── -->
+          <!-- side/depth face (3D effect) -->
+          <rect x="22" y="119" width="118" height="30" rx="8" fill="#157A6E"/>
+          <!-- front face -->
+          <rect x="20" y="112" width="118" height="30" rx="8" fill="url(#ilSrvG)"/>
+          <!-- top highlight edge -->
+          <rect x="20" y="112" width="118" height="8"  rx="8" fill="url(#ilSrvT)"/>
+          <!-- yellow indicator dots -->
+          <circle cx="38" cy="127" r="6" fill="#FFD04D"/>
+          <circle cx="54" cy="127" r="6" fill="#FFD04D"/>
+          <!-- bar detail -->
+          <rect x="68" y="122" width="54" height="10" rx="5" fill="#0E5A52" opacity=".75"/>
 
-          <!-- Server rack — bottom layer -->
-          <rect x="42" y="128" width="108" height="26" rx="7" fill="url(#srv)"/>
-          <rect x="42" y="128" width="108" height="26" rx="7" stroke="#36BFA9" stroke-width="1.2" fill="none"/>
-          <circle cx="58"  cy="141" r="5" fill="#FFD060"/>
-          <circle cx="72"  cy="141" r="5" fill="#FFD060"/>
-          <rect x="86" y="136" width="48" height="10" rx="4" fill="#0C4A47" opacity=".8"/>
-          <!-- rack detail lines -->
-          <line x1="88" y1="139" x2="130" y2="139" stroke="#36BFA9" stroke-width=".8" opacity=".4"/>
-          <line x1="88" y1="143" x2="130" y2="143" stroke="#36BFA9" stroke-width=".8" opacity=".4"/>
+          <!-- ── SERVER RACK — bottom tier ── -->
+          <rect x="22" y="153" width="118" height="30" rx="8" fill="#157A6E"/>
+          <rect x="20" y="146" width="118" height="30" rx="8" fill="url(#ilSrvG)"/>
+          <rect x="20" y="146" width="118" height="8"  rx="8" fill="url(#ilSrvT)"/>
+          <circle cx="38" cy="161" r="6" fill="#FFD04D"/>
+          <circle cx="54" cy="161" r="6" fill="#FFD04D"/>
+          <rect x="68" y="156" width="54" height="10" rx="5" fill="#0E5A52" opacity=".75"/>
 
-          <!-- Server rack — top layer -->
-          <rect x="42" y="99"  width="108" height="26" rx="7" fill="url(#srv)"/>
-          <rect x="42" y="99"  width="108" height="26" rx="7" stroke="#36BFA9" stroke-width="1.2" fill="none"/>
-          <circle cx="58"  cy="112" r="5" fill="#FFD060"/>
-          <circle cx="72"  cy="112" r="5" fill="#FFD060"/>
-          <rect x="86" y="107" width="48" height="10" rx="4" fill="#0C4A47" opacity=".8"/>
-          <line x1="88" y1="110" x2="130" y2="110" stroke="#36BFA9" stroke-width=".8" opacity=".4"/>
-          <line x1="88" y1="114" x2="130" y2="114" stroke="#36BFA9" stroke-width=".8" opacity=".4"/>
-
-          <!-- Shield -->
-          <path d="M133 93L146 99V113C146 122 139 128.5 133 130.5C127 128.5 120 122 120 113V99L133 93Z" fill="url(#sg)"/>
-          <path d="M133 93L146 99V113C146 122 139 128.5 133 130.5C127 128.5 120 122 120 113V99L133 93Z" stroke="#7DEBD2" stroke-width="1.4" fill="none"/>
-          <!-- checkmark -->
-          <path d="M126 111L131 117L140 106" stroke="#B8F4E6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Lightning bolt (top right, yellow) -->
-          <path d="M158 46L153 59H159.5L155 72L170 56H163.5L168 46H158Z" fill="#FFD060"/>
-          <!-- lightning rays -->
-          <line x1="174" y1="52" x2="181" y2="45" stroke="#FFD060" stroke-width="3"   stroke-linecap="round" opacity=".75"/>
-          <line x1="176" y1="62" x2="184" y2="62" stroke="#FFD060" stroke-width="3"   stroke-linecap="round" opacity=".55"/>
-          <line x1="174" y1="72" x2="181" y2="79" stroke="#FFD060" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
-          <!-- short top ray -->
-          <line x1="166" y1="38" x2="170" y2="32" stroke="#FFD060" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+          <!-- ── SHIELD ── -->
+          <!-- shield drop shadow -->
+          <path d="M152 118L168 125V142C168 154 160 161 152 164C144 161 136 154 136 142V125L152 118Z" fill="#000" opacity=".12" transform="translate(3,4)"/>
+          <!-- shield body -->
+          <path d="M152 118L168 125V142C168 154 160 161 152 164C144 161 136 154 136 142V125L152 118Z" fill="url(#ilShG)"/>
+          <!-- shield border -->
+          <path d="M152 118L168 125V142C168 154 160 161 152 164C144 161 136 154 136 142V125L152 118Z" stroke="#7DEBD2" stroke-width="1.5" fill="none"/>
+          <!-- checkmark (dark, matches reference) -->
+          <path d="M144 141L150 148L161 134" stroke="#1A6056" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
 
         <div class="login-illus-title">Ensure Service Continuity</div>
