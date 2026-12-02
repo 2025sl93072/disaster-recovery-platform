@@ -1563,19 +1563,24 @@
   const charts = {};
 
   // ── THEME ──────────────────────────────────────────────────
+  const THEME_KEY = 'resilix_theme';
+
   function applyTheme(light) {
     document.documentElement.classList.toggle('light', light);
-    document.getElementById('theme-btn').innerHTML = light
+    document.body.classList.toggle('light', light);
+    const btn = document.getElementById('theme-btn');
+    if (btn) btn.innerHTML = light
       ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark`
       : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg> Light`;
+    updateThemeBtn(light);
   }
   function toggleTheme() {
     const isLight = !document.documentElement.classList.contains('light');
     applyTheme(isLight);
-    localStorage.setItem('resilix-theme', isLight ? 'light' : 'dark');
+    localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
     setTimeout(() => loadCharts(), 50);
   }
-  applyTheme(localStorage.getItem('resilix-theme') === 'light');
+  applyTheme(localStorage.getItem(THEME_KEY) === 'light');
 
   // ── CLOCK ──────────────────────────────────────────────────
   const clockEl = document.getElementById('current-time');
@@ -2141,9 +2146,9 @@
 
   // ── THEME TOGGLE ───────────────────────────────────────────
   function toggleLoginTheme() {
-    const isLight = document.body.classList.toggle('light');
-    localStorage.setItem('resilix_theme', isLight ? 'light' : 'dark');
-    updateThemeBtn(isLight);
+    const isLight = !document.body.classList.contains('light');
+    applyTheme(isLight);
+    localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
   }
   function updateThemeBtn(isLight) {
     const icon  = document.getElementById('login-theme-icon');
@@ -2156,11 +2161,6 @@
       icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
       label.textContent = 'Light Mode';
     }
-  }
-  // restore saved theme on load
-  if (localStorage.getItem('resilix_theme') === 'light') {
-    document.body.classList.add('light');
-    updateThemeBtn(true);
   }
 </script>
 </body>
