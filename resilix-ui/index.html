@@ -670,12 +670,6 @@
       font-size:12.5px;color:var(--status-down);text-align:center;
     }
     .login-error.show{display:block;}
-    .login-creds{
-      margin-top:20px;padding:11px 14px;border-radius:10px;
-      background:rgba(94,220,193,.07);border:1px dashed rgba(94,220,193,.22);
-      font-size:11.5px;color:var(--text-muted);text-align:center;line-height:1.6;
-    }
-    .login-creds strong{color:var(--brand-mint);}
     body.on-login nav,body.on-login .main-wrapper{display:none;}
   </style>
 </head>
@@ -690,17 +684,28 @@
     <!-- Left branding panel -->
     <div class="login-left">
       <div class="login-brand">
-        <svg width="44" height="38" viewBox="0 0 52 44" fill="none">
+        <!-- Cloud + lightning logo -->
+        <svg width="46" height="40" viewBox="0 0 56 48" fill="none">
           <defs>
-            <linearGradient id="lcg" x1="4" y1="8" x2="40" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#A8F0E0"/>
-              <stop offset="100%" stop-color="#5EDCC1"/>
+            <linearGradient id="lcg" x1="4" y1="6" x2="42" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B8F4E6"/>
+              <stop offset="100%" stop-color="#4DD8BE"/>
+            </linearGradient>
+            <linearGradient id="lcg2" x1="4" y1="14" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DEBD2"/>
+              <stop offset="100%" stop-color="#36BFA9"/>
             </linearGradient>
           </defs>
-          <path d="M36 19.5C36 15.9 33.1 13 29.5 13C27.4 13 25.5 14 24.3 15.6C23.6 15.2 22.8 15 22 15C19.8 15 18 16.8 18 19V19.1C16.3 19.4 15 20.9 15 22.5C15 24.3 16.5 25.8 18.3 25.8H36C37.8 25.8 39.2 24.3 39.2 22.5C39.2 20.8 37.9 19.4 36.2 19.5Z" fill="url(#lcg)"/>
-          <path d="M26 10L22.5 18H27L23.5 26L33 17H28.5L32 10H26Z" fill="#FFD060"/>
-          <line x1="40" y1="13" x2="44" y2="10" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-          <line x1="42" y1="17" x2="47" y2="16" stroke="#7DEBD2" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+          <!-- back cloud (lighter) -->
+          <path d="M38 22C38 18.1 34.9 15 31 15C29.6 15 28.3 15.4 27.2 16.2C26.3 14.3 24.3 13 22 13C18.7 13 16 15.7 16 19C16 19.1 16 19.2 16 19.3C14.3 19.7 13 21.2 13 23C13 25 14.6 26.6 16.6 26.6H38C39.9 26.6 41.4 25.1 41.4 23.2C41.4 21.4 40.1 19.9 38.4 19.7C38.1 20.4 38 21.2 38 22Z" fill="url(#lcg)" opacity=".55"/>
+          <!-- main cloud -->
+          <path d="M34 20C34 16.7 31.3 14 28 14C25.9 14 24.1 15.1 23.1 16.7C22.5 16.3 21.8 16 21 16C19.1 16 17.5 17.4 17.2 19.2C15.9 19.6 15 20.8 15 22.2C15 23.9 16.4 25.2 18.1 25.2H34C35.7 25.2 37 23.9 37 22.2C37 20.6 35.8 19.3 34.2 19.1C34.1 19.4 34 19.7 34 20Z" fill="url(#lcg2)"/>
+          <!-- lightning bolt -->
+          <path d="M27 8L23.5 17H28.5L25 27L36 15.5H31L34.5 8H27Z" fill="#FFD060"/>
+          <!-- mint leaf accents -->
+          <line x1="40" y1="11" x2="44" y2="8"  stroke="#7DEBD2" stroke-width="2"   stroke-linecap="round" opacity=".8"/>
+          <line x1="42" y1="16" x2="47" y2="15" stroke="#7DEBD2" stroke-width="2"   stroke-linecap="round" opacity=".6"/>
+          <line x1="40" y1="21" x2="45" y2="22" stroke="#7DEBD2" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
         </svg>
         <div>
           <div class="login-brand-name">RESILIX</div>
@@ -708,29 +713,72 @@
         </div>
       </div>
 
-      <!-- Central illustration -->
+      <!-- Central illustration — matches reference exactly -->
       <div class="login-illus">
-        <svg width="200" height="170" viewBox="0 0 200 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Server stack -->
-          <rect x="38" y="90" width="94" height="22" rx="6" fill="#1A7A70" stroke="#36BFA9" stroke-width="1.2"/>
-          <circle cx="52" cy="101" r="4" fill="#FFD060"/>
-          <circle cx="64" cy="101" r="4" fill="#FFD060"/>
-          <rect x="76" y="97" width="40" height="8" rx="3" fill="#0C4A47"/>
-          <rect x="38" y="117" width="94" height="22" rx="6" fill="#1A7A70" stroke="#36BFA9" stroke-width="1.2"/>
-          <circle cx="52" cy="128" r="4" fill="#FFD060"/>
-          <circle cx="64" cy="128" r="4" fill="#FFD060"/>
-          <rect x="76" y="124" width="40" height="8" rx="3" fill="#0C4A47"/>
-          <!-- Cloud -->
-          <path d="M82 60C82 52.3 88.3 46 96 46C101.1 46 105.5 48.6 108 52.5C109.5 51.5 111.3 51 113.2 51C118.6 51 123 55.4 123 60.8V61C126.1 61.5 128.5 64.1 128.5 67.3C128.5 70.8 125.6 73.6 122 73.6H82C78.1 73.6 75 70.5 75 66.6C75 63 77.6 60 82 60Z" fill="#3DCCB5" opacity=".9"/>
-          <!-- Shield with check -->
-          <path d="M118 78L128 83V94C128 101 122 106.8 118 108.5C114 106.8 108 101 108 94V83L118 78Z" fill="#2DA898" stroke="#5EDCC1" stroke-width="1.2"/>
-          <path d="M113 93L116.5 97L123 89" stroke="#7DEBD2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Yellow lightning accents -->
-          <path d="M140 42L136 52H141L137 62L149 49H144L148 42H140Z" fill="#FFD060" opacity=".9"/>
-          <line x1="156" y1="52" x2="162" y2="46" stroke="#FFD060" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
-          <line x1="158" y1="60" x2="166" y2="60" stroke="#FFD060" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
-          <line x1="156" y1="68" x2="162" y2="74" stroke="#FFD060" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+        <svg width="220" height="195" viewBox="0 0 220 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cg1" x1="40" y1="30" x2="130" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A8F0E0"/>
+              <stop offset="100%" stop-color="#3EC8B0"/>
+            </linearGradient>
+            <linearGradient id="cg2" x1="30" y1="50" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DEBD2"/>
+              <stop offset="100%" stop-color="#2DB8A0"/>
+            </linearGradient>
+            <linearGradient id="sg" x1="118" y1="90" x2="148" y2="130" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3EC8B0"/>
+              <stop offset="100%" stop-color="#1E9E88"/>
+            </linearGradient>
+            <linearGradient id="srv" x1="40" y1="110" x2="150" y2="155" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2DA898"/>
+              <stop offset="100%" stop-color="#1A8070"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Back cloud (lighter, offset right) -->
+          <path d="M95 68C95 59 102 52 111 52C116.5 52 121.3 54.8 124.2 59C125.8 57.9 127.8 57.2 130 57.2C136.6 57.2 142 62.5 142 69.1V69.4C145.6 70 148.3 73 148.3 76.6C148.3 80.6 145 83.8 141 83.8H97C92.6 83.8 89 80.3 89 76C89 72.3 91.4 69.2 95 68Z" fill="#5EDCC1" opacity=".45"/>
+
+          <!-- Main cloud (front, larger) -->
+          <path d="M72 72C72 61.5 80.5 53 91 53C97.3 53 102.8 56 106.4 60.7C108.3 59.4 110.6 58.6 113.1 58.6C120.3 58.6 126.2 64.4 126.2 71.6V72C130.1 72.6 133 76 133 80C133 84.4 129.4 88 125 88H73C68.1 88 64 83.9 64 79C64 74.7 67 71.1 71 70.3C71.7 70.8 72 71.4 72 72Z" fill="url(#cg1)"/>
+
+          <!-- Cloud highlight bump (top left of main cloud) -->
+          <ellipse cx="80" cy="68" rx="12" ry="10" fill="#B8F4E6" opacity=".5"/>
+
+          <!-- Server rack — bottom layer -->
+          <rect x="42" y="128" width="108" height="26" rx="7" fill="url(#srv)"/>
+          <rect x="42" y="128" width="108" height="26" rx="7" stroke="#36BFA9" stroke-width="1.2" fill="none"/>
+          <circle cx="58"  cy="141" r="5" fill="#FFD060"/>
+          <circle cx="72"  cy="141" r="5" fill="#FFD060"/>
+          <rect x="86" y="136" width="48" height="10" rx="4" fill="#0C4A47" opacity=".8"/>
+          <!-- rack detail lines -->
+          <line x1="88" y1="139" x2="130" y2="139" stroke="#36BFA9" stroke-width=".8" opacity=".4"/>
+          <line x1="88" y1="143" x2="130" y2="143" stroke="#36BFA9" stroke-width=".8" opacity=".4"/>
+
+          <!-- Server rack — top layer -->
+          <rect x="42" y="99"  width="108" height="26" rx="7" fill="url(#srv)"/>
+          <rect x="42" y="99"  width="108" height="26" rx="7" stroke="#36BFA9" stroke-width="1.2" fill="none"/>
+          <circle cx="58"  cy="112" r="5" fill="#FFD060"/>
+          <circle cx="72"  cy="112" r="5" fill="#FFD060"/>
+          <rect x="86" y="107" width="48" height="10" rx="4" fill="#0C4A47" opacity=".8"/>
+          <line x1="88" y1="110" x2="130" y2="110" stroke="#36BFA9" stroke-width=".8" opacity=".4"/>
+          <line x1="88" y1="114" x2="130" y2="114" stroke="#36BFA9" stroke-width=".8" opacity=".4"/>
+
+          <!-- Shield -->
+          <path d="M133 93L146 99V113C146 122 139 128.5 133 130.5C127 128.5 120 122 120 113V99L133 93Z" fill="url(#sg)"/>
+          <path d="M133 93L146 99V113C146 122 139 128.5 133 130.5C127 128.5 120 122 120 113V99L133 93Z" stroke="#7DEBD2" stroke-width="1.4" fill="none"/>
+          <!-- checkmark -->
+          <path d="M126 111L131 117L140 106" stroke="#B8F4E6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Lightning bolt (top right, yellow) -->
+          <path d="M158 46L153 59H159.5L155 72L170 56H163.5L168 46H158Z" fill="#FFD060"/>
+          <!-- lightning rays -->
+          <line x1="174" y1="52" x2="181" y2="45" stroke="#FFD060" stroke-width="3"   stroke-linecap="round" opacity=".75"/>
+          <line x1="176" y1="62" x2="184" y2="62" stroke="#FFD060" stroke-width="3"   stroke-linecap="round" opacity=".55"/>
+          <line x1="174" y1="72" x2="181" y2="79" stroke="#FFD060" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
+          <!-- short top ray -->
+          <line x1="166" y1="38" x2="170" y2="32" stroke="#FFD060" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
         </svg>
+
         <div class="login-illus-title">Ensure Service Continuity</div>
         <div class="login-illus-sub">Monitor, recover and keep your services resilient.</div>
       </div>
@@ -770,7 +818,7 @@
         </div>
       </div>
 
-      <span class="login-forgot" onclick="alert('Demo mode — credentials are shown below.')">Forgot password?</span>
+      <span class="login-forgot" onclick="alert('Please contact your administrator to reset your password.')">Forgot password?</span>
 
       <button class="login-btn" id="login-submit-btn" onclick="doLogin()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -780,10 +828,6 @@
       </button>
 
       <div class="login-error" id="login-error">Invalid email or password. Please try again.</div>
-
-      <div class="login-creds">
-        Demo credentials &nbsp;·&nbsp; Email: <strong>admin@resilix.io</strong> &nbsp;·&nbsp; Password: <strong>resilix123</strong>
-      </div>
     </div>
 
   </div>
