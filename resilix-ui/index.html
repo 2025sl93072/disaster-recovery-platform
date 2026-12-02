@@ -604,15 +604,9 @@
     }
     .login-left{
       width:46%;
-      background:linear-gradient(160deg,#0D5658 0%,#0A4648 50%,#083A3C 100%);
       border-right:1px solid rgba(94,220,193,.20);
-      display:flex;flex-direction:column;align-items:center;
-      justify-content:space-between;padding:36px 32px 0;
       position:relative;overflow:hidden;
-    }
-    .login-left::after{
-      content:'';position:absolute;bottom:0;left:0;right:0;height:88px;
-      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 44 C80 14,160 74,240 44 C320 14,380 64,400 44 L400 88 L0 88Z' fill='%23083A3C' fill-opacity='.85'/%3E%3Cpath d='M0 64 C80 40,160 84,280 60 C360 42,390 74,400 64 L400 88 L0 88Z' fill='%23062E30' fill-opacity='.7'/%3E%3C/svg%3E") no-repeat bottom/cover;
+      display:flex;
     }
     .login-brand{display:flex;align-items:center;gap:12px;align-self:flex-start;}
     .login-brand-text{display:flex;flex-direction:column;gap:2px;}
@@ -730,17 +724,65 @@
   <div class="login-card">
 
     <!-- Left branding panel -->
-    <div class="login-left">
-      <div class="login-brand">
-        <!-- RESILIX + subtitle only, no icons -->
-        <div class="login-brand-text">
-          <div class="login-brand-row">
-            <span class="login-brand-name">RESILIX</span>
-          </div>
-          <div class="login-brand-sub">Disaster Recovery Platform</div>
-        </div>
-      </div>
-
+    <div class="login-left" style="padding:0;overflow:hidden;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 844 1000" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#004b48"/><stop offset="1" stop-color="#003b3b"/></linearGradient>
+          <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a4fff0"/><stop offset="1" stop-color="#36d9c2"/></linearGradient>
+          <linearGradient id="server" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#13b99c"/><stop offset="1" stop-color="#087f76"/></linearGradient>
+          <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9affd0"/><stop offset="1" stop-color="#36d7a5"/></linearGradient>
+          <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#12b99e"/><stop offset="1" stop-color="#087d70"/></linearGradient>
+        </defs>
+        <rect width="844" height="1000" fill="url(#bg)"/>
+        <!-- Brand mark -->
+        <g transform="translate(116 92)">
+          <path d="M18 94c-22 0-38-17-38-39 0-21 16-37 37-39 9-27 34-43 61-39 21 3 37 18 43 37 20 2 34 18 34 38 0 23-17 42-41 42H18z" fill="url(#mint)"/>
+          <path d="M103 9 71 66h25l-23 59 58-76h-28l19-40z" fill="#ffd34d" stroke="#064b47" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M148 5l10-15m7 30 14-8m-5 25 17 1" stroke="#32d5b1" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g fill="#f7ffff" font-family="Arial, Helvetica, sans-serif">
+          <text x="315" y="158" font-size="74" font-weight="800" letter-spacing="1">RESILIX</text>
+          <text x="317" y="207" font-size="29" font-weight="400">Disaster Recovery Platform</text>
+        </g>
+        <g fill="#35d9aa">
+          <path d="M624 96c-2-22 10-39 29-46 5 20-5 38-29 46z"/>
+          <path d="M650 116c9-21 27-29 48-23-8 20-25 29-48 23z"/>
+          <path d="M620 132c18-4 33 5 39 22-19 4-34-5-39-22z"/>
+        </g>
+        <!-- central cloud -->
+        <g>
+          <path d="M244 501c-31 0-56-25-56-56 0-29 21-52 49-56 13-43 51-72 97-72 50 0 90 37 97 85 40 3 71 35 71 75 0 42-34 76-77 76H244z" fill="url(#mint)"/>
+          <path d="M237 482c-21-2-37-19-37-40 0-20 15-37 34-40 8-25 27-43 52-52-23 28-28 55-24 89-13 9-20 23-25 43z" fill="#c6fff5" opacity=".6"/>
+          <path d="M399 317c23 12 37 31 43 56-22-8-40-6-58 2 9-23 13-40 15-58z" fill="#d4fff7" opacity=".55"/>
+        </g>
+        <!-- rays -->
+        <g stroke-linecap="round">
+          <path d="M513 342l-3-50" stroke="#e8f59b" stroke-width="24"/>
+          <path d="M550 365l37-35" stroke="#ffd15a" stroke-width="23"/>
+          <path d="M586 401l35-5" stroke="#fff" stroke-width="18"/>
+        </g>
+        <!-- servers -->
+        <g>
+          <rect x="204" y="512" width="432" height="75" rx="22" fill="url(#server)"/>
+          <rect x="204" y="592" width="432" height="75" rx="22" fill="url(#server)"/>
+          <circle cx="244" cy="549" r="12" fill="#ffdc55"/><rect x="270" y="539" width="55" height="19" rx="9" fill="#ffdc55"/>
+          <rect x="420" y="540" width="35" height="16" rx="8" fill="#08756e"/>
+          <circle cx="244" cy="629" r="12" fill="#ffdc55"/><rect x="270" y="619" width="55" height="19" rx="9" fill="#ffdc55"/>
+          <rect x="420" y="620" width="35" height="16" rx="8" fill="#08756e"/>
+        </g>
+        <!-- shield -->
+        <path d="M510 466c-25 22-47 28-70 31v58c0 52 29 83 70 103 42-20 70-51 70-103v-58c-23-3-45-9-70-31z" fill="url(#shield)" stroke="#f6ffff" stroke-width="10" stroke-linejoin="round"/>
+        <path d="m479 559 23 22 44-48" fill="none" stroke="#004b48" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- copy -->
+        <g fill="#f8ffff" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+          <text x="422" y="765" font-size="43" font-weight="700">Ensure Service Continuity</text>
+          <text x="422" y="824" font-size="31">Monitor, recover and keep your</text>
+          <text x="422" y="870" font-size="31">services resilient.</text>
+        </g>
+        <!-- waves -->
+        <path d="M0 935c105-48 198-13 300 24 88 32 143-4 221-34 112-44 205-13 323 25v50H0z" fill="url(#wave)"/>
+        <path d="M0 965c112-35 200 8 299 31 110 25 168-9 256-35 104-31 186-12 289 20v19H0z" fill="#0b8c7b" opacity=".8"/>
+      </svg>
     </div>
 
     <!-- Right login form -->
