@@ -633,7 +633,7 @@
     .login-label{display:block;font-size:13px;font-weight:600;color:#C8E8E4;margin-bottom:8px;letter-spacing:.2px;}
     .login-input-wrap{
       display:flex;align-items:center;
-      background:#0B3E3F;
+      background:#083638;
       border:1.5px solid rgba(94,220,193,.35);
       border-radius:12px;overflow:hidden;
       transition:border-color .18s,box-shadow .18s;
@@ -641,7 +641,7 @@
     .login-input-wrap:focus-within{
       border-color:#5EDCC1;
       box-shadow:0 0 0 3px rgba(94,220,193,.18);
-      background:#0D4344;
+      background:#083638;
     }
     .login-input-icon{
       width:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -653,6 +653,14 @@
       padding:14px 14px 14px 0;
     }
     .login-input-wrap input::placeholder{color:rgba(160,210,205,.65);}
+    /* override browser autofill white background */
+    .login-input-wrap input:-webkit-autofill,
+    .login-input-wrap input:-webkit-autofill:hover,
+    .login-input-wrap input:-webkit-autofill:focus{
+      -webkit-box-shadow:0 0 0 1000px #083638 inset !important;
+      -webkit-text-fill-color:#FFFFFF !important;
+      caret-color:#FFFFFF;
+    }
     .pw-toggle{
       width:46px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
       color:#7DEBD2;cursor:pointer;background:none;border:none;padding:0;
