@@ -583,16 +583,14 @@
       position:fixed;inset:0;z-index:9999;
       display:flex;align-items:center;justify-content:center;
       background:
-        radial-gradient(ellipse 70% 60% at 15% 40%, #1A2F5A 0%, transparent 55%),
-        radial-gradient(ellipse 50% 50% at 85% 25%, #0F2347 0%, transparent 50%),
-        radial-gradient(ellipse 60% 50% at 50% 90%, #0A3D3F 0%, transparent 55%),
-        linear-gradient(160deg, #0B1D3A 0%, #0D2040 45%, #0A2E30 100%);
+        radial-gradient(ellipse 65% 55% at 10% 30%, #0D4A4E 0%, transparent 60%),
+        radial-gradient(ellipse 55% 50% at 90% 20%, #0B3B6A 0%, transparent 55%),
+        radial-gradient(ellipse 50% 55% at 50% 100%, #0A4040 0%, transparent 55%),
+        radial-gradient(ellipse 40% 45% at 75% 70%, #0A2D5A 0%, transparent 50%),
+        linear-gradient(145deg, #082830 0%, #0C2244 50%, #082830 100%);
       overflow:hidden;
     }
-    #login-screen::before{
-      content:'';position:absolute;bottom:0;left:0;right:0;height:200px;
-      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 1440 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 C200 40,440 170,720 100 C1000 30,1240 160,1440 100 L1440 200 L0 200Z' fill='%230D3D5A' fill-opacity='.45'/%3E%3Cpath d='M0 130 C180 80,420 180,720 130 C1020 80,1260 170,1440 130 L1440 200 L0 200Z' fill='%230A3248' fill-opacity='.5'/%3E%3Cpath d='M0 160 C240 120,480 190,720 160 C960 120,1200 185,1440 160 L1440 200 L0 200Z' fill='%23082840' fill-opacity='.55'/%3E%3C/svg%3E") no-repeat bottom/cover;
-    }
+    #login-screen::before{content:none;}
     .login-card{
       position:relative;z-index:1;
       display:flex;border-radius:22px;overflow:hidden;
@@ -690,7 +688,10 @@
     .login-bg-icons{
       position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
     }
-    .login-bg-icons svg{position:absolute;opacity:.06;}
+    .login-bg-icons svg{
+      position:absolute;
+      filter:drop-shadow(0 0 10px currentColor) drop-shadow(0 0 3px currentColor);
+    }
   </style>
 </head>
 <body class="on-login">
@@ -702,24 +703,28 @@
 
   <!-- floating bg security/code icons -->
   <div class="login-bg-icons">
-    <!-- shield — top left -->
-    <svg width="90" height="90" style="top:6%;left:3%;" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    <!-- lock — top right -->
-    <svg width="70" height="70" style="top:8%;right:5%;" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-    <!-- code brackets — left mid -->
-    <svg width="100" height="100" style="top:40%;left:1%;" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-    <!-- server — bottom left -->
-    <svg width="80" height="80" style="bottom:14%;left:4%;" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-    <!-- wifi/signal — bottom right -->
-    <svg width="75" height="75" style="bottom:10%;right:4%;" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-    <!-- terminal/code — top center-left -->
-    <svg width="65" height="65" style="top:12%;left:22%;" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-    <!-- cloud — right mid -->
-    <svg width="95" height="95" style="top:35%;right:2%;" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-    <!-- key — bottom center -->
-    <svg width="72" height="72" style="bottom:18%;left:38%;" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-    <!-- activity/pulse — top right area -->
-    <svg width="80" height="80" style="top:22%;right:12%;" viewBox="0 0 24 24" fill="none" stroke="#7DEBD2" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <!-- shield — top left, teal -->
+    <svg width="110" height="110" style="top:5%;left:2%;opacity:.35;color:#2EC8A8;" viewBox="0 0 24 24" fill="none" stroke="#2EC8A8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <!-- lock — top right, blue -->
+    <svg width="85" height="85" style="top:7%;right:4%;opacity:.38;color:#4BA8E8;" viewBox="0 0 24 24" fill="none" stroke="#4BA8E8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <!-- code brackets — left mid, blue -->
+    <svg width="120" height="120" style="top:38%;left:0%;opacity:.32;color:#3D9EDD;" viewBox="0 0 24 24" fill="none" stroke="#3D9EDD" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    <!-- server — bottom left, teal -->
+    <svg width="95" height="95" style="bottom:12%;left:3%;opacity:.36;color:#1EC4A0;" viewBox="0 0 24 24" fill="none" stroke="#1EC4A0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+    <!-- wifi/signal — bottom right, teal -->
+    <svg width="90" height="90" style="bottom:8%;right:3%;opacity:.34;color:#3DD9B3;" viewBox="0 0 24 24" fill="none" stroke="#3DD9B3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+    <!-- terminal — top center-left, yellow bolt accent -->
+    <svg width="75" height="75" style="top:10%;left:20%;opacity:.28;color:#FFD34D;" viewBox="0 0 24 24" fill="none" stroke="#FFD34D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+    <!-- cloud — right mid, blue -->
+    <svg width="115" height="115" style="top:32%;right:1%;opacity:.36;color:#4BA8E8;" viewBox="0 0 24 24" fill="none" stroke="#4BA8E8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+    <!-- key — bottom center, teal -->
+    <svg width="85" height="85" style="bottom:16%;left:40%;opacity:.30;color:#2EC8A8;" viewBox="0 0 24 24" fill="none" stroke="#2EC8A8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+    <!-- activity/pulse — upper right, teal -->
+    <svg width="100" height="100" style="top:20%;right:10%;opacity:.38;color:#3DD9B3;" viewBox="0 0 24 24" fill="none" stroke="#3DD9B3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <!-- bolt/lightning — far right bottom, yellow -->
+    <svg width="70" height="70" style="bottom:28%;right:7%;opacity:.28;color:#FFD34D;" viewBox="0 0 24 24" fill="none" stroke="#FFD34D" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    <!-- database — upper far right, blue -->
+    <svg width="78" height="78" style="top:3%;right:16%;opacity:.30;color:#4BA8E8;" viewBox="0 0 24 24" fill="none" stroke="#4BA8E8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
   </div>
 
   <div class="login-card">
